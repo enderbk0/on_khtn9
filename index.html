@@ -1,0 +1,2450 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Tập KHTN 9 • Material 3 Expressive</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Google Sans Flex (Variable Font) & Material Symbols Rounded -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght,GRAD,ROND@6..144,1..1000,0..100,0..100&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400..700,0..1,-50..200" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Google Sans Flex"', 'system-ui', 'sans-serif'],
+          },
+          transitionTimingFunction: {
+            spring: 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+            expressive: 'cubic-bezier(0.2, 0.9, 0.3, 1.1)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Material 3 Expressive Warm Tokens */
+    :root {
+      --bg: #FFF8F2;
+      --surface: #FFF1E6;
+      --surface-high: #FFFFFF;
+      --surface-tint: #F7E5D6;
+      --ink: #2C1E16;
+      --ink-muted: #6E5648;
+      --border: rgba(44, 30, 22, 0.08);
+      --primary: #C8553D;
+      --primary-container: #FFE0D6;
+      --on-primary: #FFFFFF;
+      --ok: #2E7D5B;
+      --ok-bg: #E2F4EA;
+      --bad: #C43D4B;
+      --bad-bg: #FCE5E8;
+      --phys: #C97A10;
+      --phys-bg: #FFF0D4;
+      --chem: #C8553D;
+      --chem-bg: #FFE3DA;
+      --bio: #3B7A57;
+      --bio-bg: #E0F2E7;
+      --essay: #874C62;
+      --essay-bg: #F5E2EA;
+      --shadow-soft: 0 10px 30px -12px rgba(120, 65, 35, 0.14);
+      --shadow-pop: 0 16px 36px -12px rgba(120, 65, 35, 0.22);
+    }
+
+    html.dark {
+      --bg: #1B1410;
+      --surface: #251B16;
+      --surface-high: #2E221C;
+      --surface-tint: #3B2B23;
+      --ink: #F9EAE0;
+      --ink-muted: #CBB3A4;
+      --border: rgba(249, 234, 224, 0.09);
+      --primary: #FFB49F;
+      --primary-container: #5B2A1E;
+      --on-primary: #3D140A;
+      --ok: #78D1A3;
+      --ok-bg: #1B3B2B;
+      --bad: #FF9BA4;
+      --bad-bg: #471F24;
+      --phys: #F6BD60;
+      --phys-bg: #3D2D12;
+      --chem: #FFB49F;
+      --chem-bg: #47241A;
+      --bio: #8AD0A6;
+      --bio-bg: #1B3827;
+      --essay: #E6A9C0;
+      --essay-bg: #3E2330;
+      --shadow-soft: 0 12px 32px -12px rgba(0, 0, 0, 0.45);
+      --shadow-pop: 0 18px 38px -12px rgba(0, 0, 0, 0.58);
+    }
+
+    * {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Google Sans Flex", system-ui, sans-serif;
+      font-optical-sizing: auto;
+      font-variation-settings: "ROND" 80, "GRAD" 0;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    /* Chặn bôi đen / hiện menu copy khi chạm giữ vào các nút bấm */
+    button,
+    summary,
+    .m3-btn,
+    .option-btn,
+    .nav-pill,
+    .mnav-btn {
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    /* Hiệu ứng Flex cho các trục variable font của Google Sans Flex */
+    h1, h2, h3, h4 {
+      font-variation-settings: "ROND" 100, "GRAD" 25;
+      transition: font-variation-settings 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .m3-btn {
+      border-radius: 999px;
+      font-variation-settings: "ROND" 90, "GRAD" 10;
+      transition:
+        transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1),
+        border-radius 0.24s ease,
+        filter 0.2s ease,
+        background-color 0.2s ease,
+        font-variation-settings 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .m3-btn:hover {
+      transform: translateY(-2px);
+      font-variation-settings: "ROND" 100, "GRAD" 55;
+    }
+    .m3-btn:active {
+      transform: scale(0.95);
+      border-radius: 18px;
+      font-variation-settings: "ROND" 100, "GRAD" 85;
+    }
+
+    .option-btn {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
+      color: var(--ink);
+      font-variation-settings: "ROND" 65, "GRAD" 0;
+      box-shadow: 0 2px 8px -4px rgba(120, 65, 35, 0.12);
+      transition:
+        transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+        border-color 0.22s ease,
+        background-color 0.22s ease,
+        box-shadow 0.22s ease,
+        opacity 0.22s ease,
+        font-variation-settings 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .option-btn:hover:not(:disabled) {
+      background: var(--surface-tint);
+      border-color: color-mix(in srgb, var(--primary) 42%, transparent);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-soft);
+      font-variation-settings: "ROND" 100, "GRAD" 45;
+    }
+    .option-btn:active:not(:disabled) {
+      transform: scale(0.985);
+    }
+    .option-correct {
+      background: var(--ok-bg) !important;
+      border-color: var(--ok) !important;
+      color: var(--ink) !important;
+      box-shadow: 0 8px 20px -10px color-mix(in srgb, var(--ok) 45%, transparent) !important;
+      font-variation-settings: "ROND" 100, "GRAD" 50;
+      animation: optionPop 0.36s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .option-wrong {
+      background: var(--bad-bg) !important;
+      border-color: var(--bad) !important;
+      color: var(--ink) !important;
+      box-shadow: 0 8px 20px -10px color-mix(in srgb, var(--bad) 45%, transparent) !important;
+      font-variation-settings: "ROND" 100, "GRAD" 50;
+      animation: optionShake 0.34s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+    }
+    .option-dim {
+      opacity: 0.56;
+    }
+    @keyframes optionPop {
+      0% { transform: scale(0.98); }
+      55% { transform: scale(1.018); }
+      100% { transform: scale(1); }
+    }
+    @keyframes optionShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      50% { transform: translateX(5px); }
+      75% { transform: translateX(-3px); }
+    }
+
+    /* Progress Bars */
+    .progress-track {
+      width: 100%;
+      background: var(--surface-tint);
+      border-radius: 9999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      border-radius: 9999px;
+      transition: width 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* Tab & Card Entrance Animations */
+    .animate-in {
+      animation: m3FadeUp 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes m3FadeUp {
+      from { opacity: 0; transform: translateY(10px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .tab-slide-from-right {
+      animation: slideFromRight 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .tab-slide-from-left {
+      animation: slideFromLeft 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes slideFromRight {
+      from { opacity: 0; transform: translateX(26px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes slideFromLeft {
+      from { opacity: 0; transform: translateX(-26px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .material-symbols-rounded {
+      font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+      line-height: 1;
+      vertical-align: middle;
+    }
+
+    .m3-card {
+      background: var(--surface-high);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-soft);
+      border-radius: 28px;
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, background-color 0.3s ease;
+    }
+
+    .m3-card-tonal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+    }
+
+    .m3-btn {
+      border-radius: 999px;
+      transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1), border-radius 0.24s ease, filter 0.2s ease, background-color 0.2s ease;
+    }
+    .m3-btn:hover {
+      transform: translateY(-2px);
+    }
+    .m3-btn:active {
+      transform: scale(0.95);
+      border-radius: 18px;
+    }
+    /* Ẩn hoàn toàn thanh cuộn mặc định của trình duyệt */
+    html,
+    body {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    html::-webkit-scrollbar,
+    body::-webkit-scrollbar,
+    ::-webkit-scrollbar {
+      display: none;
+      width: 0;
+      height: 0;
+    }
+
+    /* Thanh cuộn nổi Material 3 Expressive tự thiết kế */
+    .m3-scroll-track {
+      position: fixed;
+      top: 96px;
+      right: 8px;
+      bottom: 96px;
+      width: 14px;
+      z-index: 35;
+      border-radius: 9999px;
+      display: flex;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    @media (min-width: 768px) {
+      .m3-scroll-track {
+        top: 100px;
+        bottom: 24px;
+        right: 10px;
+      }
+    }
+    .m3-scroll-track.is-visible,
+    .m3-scroll-track:hover,
+    .m3-scroll-track.is-dragging {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .m3-scroll-rail {
+      position: absolute;
+      inset: 0 4px;
+      border-radius: 9999px;
+      background: color-mix(in srgb, var(--surface-tint) 65%, transparent);
+      opacity: 0;
+      transition: opacity 0.25s ease, inset 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .m3-scroll-track:hover .m3-scroll-rail,
+    .m3-scroll-track.is-dragging .m3-scroll-rail {
+      opacity: 1;
+      inset: 0 2px;
+    }
+    .m3-scroll-thumb {
+      position: absolute;
+      top: 0;
+      right: 4px;
+      width: 6px;
+      min-height: 44px;
+      border-radius: 9999px;
+      background: linear-gradient(180deg, color-mix(in srgb, var(--primary) 88%, #fff), var(--primary));
+      box-shadow:
+        0 4px 14px -2px color-mix(in srgb, var(--primary) 45%, transparent),
+        inset 0 1px 1px rgba(255, 255, 255, 0.35);
+      transform-origin: center center;
+      cursor: grab;
+      transition:
+        width 0.24s cubic-bezier(0.34, 1.56, 0.64, 1),
+        right 0.24s cubic-bezier(0.34, 1.56, 0.64, 1),
+        background-color 0.22s ease,
+        box-shadow 0.25s ease;
+      will-change: transform, height;
+    }
+    .m3-scroll-thumb.is-settling {
+      transition:
+        transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1),
+        width 0.24s cubic-bezier(0.34, 1.56, 0.64, 1),
+        right 0.24s cubic-bezier(0.34, 1.56, 0.64, 1),
+        background-color 0.22s ease,
+        box-shadow 0.25s ease;
+    }
+    .m3-scroll-track:hover .m3-scroll-thumb,
+    .m3-scroll-track.is-dragging .m3-scroll-thumb {
+      width: 10px;
+      right: 2px;
+      background: var(--primary);
+      box-shadow:
+        0 8px 20px -3px color-mix(in srgb, var(--primary) 58%, transparent),
+        inset 0 1px 2px rgba(255, 255, 255, 0.42);
+    }
+    .m3-scroll-track.is-dragging .m3-scroll-thumb {
+      cursor: grabbing;
+    }
+    .safe-bottom {
+      padding-bottom: max(14px, env(safe-area-inset-bottom));
+    }
+
+    /* Smooth stretch & retract animation for nav labels */
+    .nav-pill,
+    .mnav-btn {
+      overflow: hidden;
+      transition:
+        padding 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+        gap 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+        color 0.25s ease,
+        transform 0.26s cubic-bezier(0.34, 1.56, 0.64, 1),
+        min-width 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .nav-label {
+      display: inline-block;
+      overflow: hidden;
+      white-space: nowrap;
+      opacity: 1;
+      transform: translateX(0) scale(1);
+      transform-origin: left center;
+      transition:
+        max-width 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+        max-height 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.24s ease,
+        transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+        margin 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .nav-pill .nav-label {
+      max-width: 96px;
+      max-height: 24px;
+    }
+    .mnav-btn .nav-label {
+      max-width: 72px;
+      max-height: 18px;
+      transform-origin: center top;
+    }
+    body.hide-nav-labels .nav-label {
+      max-width: 0 !important;
+      max-height: 0 !important;
+      opacity: 0;
+      margin: 0 !important;
+      transform: translateX(-6px) scale(0.84);
+      pointer-events: none;
+    }
+    body.hide-nav-labels .mnav-btn .nav-label {
+      transform: translateY(-4px) scale(0.76);
+    }
+    body.hide-nav-labels .mnav-btn {
+      padding-left: 18px !important;
+      padding-right: 18px !important;
+      padding-top: 10px !important;
+      padding-bottom: 10px !important;
+      gap: 0 !important;
+      min-width: 56px;
+      border-radius: 9999px !important;
+    }
+    body.hide-nav-labels .nav-pill {
+      padding-left: 16px !important;
+      padding-right: 16px !important;
+      padding-top: 9px !important;
+      padding-bottom: 9px !important;
+      gap: 0 !important;
+      min-width: 50px;
+    }
+    body.hide-nav-labels .nav-pill {
+      padding-left: 11px !important;
+      padding-right: 11px !important;
+      gap: 0 !important;
+      min-width: 40px;
+    }
+
+    /* Natural expressive animations across cards, essays & modals */
+    details > div {
+      transform-origin: top center;
+    }
+    details[open] > div {
+      animation: essayReveal 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes essayReveal {
+      from { opacity: 0; transform: translateY(-6px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    #confirmModal:not(.hidden) {
+      animation: backdropFade 0.22s ease both;
+    }
+    @keyframes backdropFade {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .m3-card .material-symbols-rounded {
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .m3-card:hover .material-symbols-rounded {
+      transform: scale(1.06);
+    }
+    .mobile-bottom-nav {
+      padding-top: 8px;
+      padding-bottom: 8px;
+    }
+
+    /* Liquid Sliding Selector for Desktop & Mobile Nav */
+    .liquid-nav {
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    #desktopNav {
+      position: relative;
+    }
+    #mobileNav {
+      position: fixed;
+      bottom: max(16px, env(safe-area-inset-bottom));
+    }
+    .liquid-indicator {
+      position: absolute;
+      top: 0;
+      left: 0;
+      border-radius: 9999px;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0;
+      transform-origin: center center;
+      transition:
+        opacity 0.22s ease,
+        box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.28s ease;
+      will-change: transform, width, height;
+    }
+    .liquid-indicator::after {
+      content: '';
+      position: absolute;
+      inset: 1px;
+      border-radius: 9999px;
+      background:
+        radial-gradient(120% 80% at 30% 15%, rgba(255, 255, 255, 0.52) 0%, rgba(255, 255, 255, 0.14) 36%, rgba(255, 255, 255, 0) 68%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0) 55%);
+      opacity: 0.45;
+      transition: opacity 0.24s ease;
+    }
+    .liquid-indicator.no-anim {
+      transition: none !important;
+    }
+    .liquid-indicator.is-dragging {
+      filter: brightness(1.05) saturate(1.08);
+      box-shadow:
+        0 12px 26px -6px color-mix(in srgb, var(--primary) 44%, transparent),
+        0 2px 6px rgba(255, 255, 255, 0.22) inset,
+        0 -2px 6px rgba(0, 0, 0, 0.08) inset !important;
+    }
+    .liquid-indicator.is-dragging::after {
+      opacity: 1;
+    }
+    .liquid-nav .nav-pill,
+    .liquid-nav .mnav-btn {
+      position: relative;
+      z-index: 1;
+      background: transparent !important;
+    }
+    .liquid-desktop {
+      background: var(--primary);
+      box-shadow: 0 6px 18px -6px color-mix(in srgb, var(--primary) 55%, transparent);
+    }
+    .liquid-mobile {
+      background: var(--primary-container);
+      box-shadow: 0 6px 16px -6px color-mix(in srgb, var(--primary) 35%, transparent);
+    }
+    @keyframes liquidStretch {
+      0%   { scale: 1 1; }
+      35%  { scale: 1.07 0.93; }
+      70%  { scale: 0.98 1.02; }
+      100% { scale: 1 1; }
+    }
+    .liquid-indicator.is-flowing {
+      animation: liquidStretch 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  </style>
+</head>
+<body class="hide-nav-labels min-h-screen antialiased pb-28 md:pb-12">
+
+  <!-- Expressive Island Floating Top Bar -->
+  <header class="sticky top-3 sm:top-4 z-30 px-3 sm:px-6 pointer-events-none">
+    <div class="pointer-events-auto max-w-5xl mx-auto px-3 sm:px-4 h-16 sm:h-[72px] flex items-center justify-between gap-2 sm:gap-3 rounded-full border border-[color:var(--border)] backdrop-blur-xl shadow-lg transition-all duration-300"
+         style="background: color-mix(in srgb, var(--surface-high) 88%, transparent); box-shadow: var(--shadow-pop);">
+      <!-- Brand / Title -->
+      <button onclick="navigate('home')" class="flex items-center gap-2.5 sm:gap-3 text-left group pl-1">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-full transition-all duration-300 flex items-center justify-center shadow-sm group-hover:scale-105"
+             style="background: var(--primary-container); color: var(--primary);">
+          <span class="material-symbols-rounded text-[24px]">science</span>
+        </div>
+        <div>
+          <h1 class="font-extrabold text-sm sm:text-base tracking-tight leading-tight">Ôn Tập KHTN 9</h1>
+          <p class="text-[11px] font-medium hidden sm:block" style="color: var(--ink-muted);">Cuối kì I • Ấm áp &amp; Dễ nhớ</p>
+        </div>
+      </button>
+
+      <!-- Desktop Navigation Pills -->
+      <nav id="desktopNav" class="liquid-nav hidden md:flex items-center gap-1 p-1 rounded-full border border-[color:var(--border)]" style="background: var(--surface);">
+        <span id="desktopLiquid" class="liquid-indicator liquid-desktop" aria-hidden="true"></span>
+        <button data-nav="home" onclick="navigate('home')" title="Tổng quan" class="nav-pill m3-btn px-3.5 py-2 text-sm font-semibold flex items-center gap-1.5">
+          <span class="material-symbols-rounded text-[18px]">home</span><span class="nav-label">Tổng quan</span>
+        </button>
+        <button data-nav="phys" onclick="navigate('phys')" title="Vật Lý" class="nav-pill m3-btn px-3.5 py-2 text-sm font-semibold flex items-center gap-1.5">
+          <span class="material-symbols-rounded text-[18px]">bolt</span><span class="nav-label">Vật Lý</span>
+        </button>
+        <button data-nav="chem" onclick="navigate('chem')" title="Hóa Học" class="nav-pill m3-btn px-3.5 py-2 text-sm font-semibold flex items-center gap-1.5">
+          <span class="material-symbols-rounded text-[18px]">biotech</span><span class="nav-label">Hóa Học</span>
+        </button>
+        <button data-nav="bio" onclick="navigate('bio')" title="Sinh Học" class="nav-pill m3-btn px-3.5 py-2 text-sm font-semibold flex items-center gap-1.5">
+          <span class="material-symbols-rounded text-[18px]">eco</span><span class="nav-label">Sinh Học</span>
+        </button>
+        <button data-nav="essay" onclick="navigate('essay')" title="Tự luận" class="nav-pill m3-btn px-3.5 py-2 text-sm font-semibold flex items-center gap-1.5">
+          <span class="material-symbols-rounded text-[18px]">menu_book</span><span class="nav-label">Tự luận</span>
+        </button>
+      </nav>
+
+      <!-- Right Controls: Settings, Sound & Theme -->
+      <div class="flex items-center gap-1.5 sm:gap-2 pr-0.5">
+        <button id="labelToggle" onclick="toggleNavLabels()" title="Ẩn/hiện tên nút thanh điều hướng"
+                class="m3-btn w-10 h-10 flex items-center justify-center border border-[color:var(--border)]"
+                style="background: var(--surface); color: var(--ink);">
+          <span id="labelToggleIcon" class="material-symbols-rounded text-[20px]">label</span>
+        </button>
+        <button id="soundToggle" onclick="toggleSound()" title="Bật/tắt âm thanh"
+                class="m3-btn w-10 h-10 flex items-center justify-center border border-[color:var(--border)]"
+                style="background: var(--surface); color: var(--ink);">
+          <span id="soundIcon" class="material-symbols-rounded text-[20px]">volume_up</span>
+        </button>
+        <button id="themeToggle" onclick="toggleTheme()" title="Đổi giao diện sáng/tối"
+                class="m3-btn w-10 h-10 flex items-center justify-center border border-[color:var(--border)]"
+                style="background: var(--surface); color: var(--ink);">
+          <span id="themeIcon" class="material-symbols-rounded text-[20px]">dark_mode</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main id="app" class="max-w-6xl mx-auto px-4 sm:px-6 pt-5 sm:pt-8"></main>
+
+  <!-- Mobile Bottom Navigation Bar (Full-Rounded Floating Pill) -->
+  <nav id="mobileNav" class="liquid-nav mobile-bottom-nav md:hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-40 rounded-full border border-[color:var(--border)] backdrop-blur-xl px-2.5 py-2 flex items-center justify-center gap-1.5 max-w-[calc(100vw-24px)]"
+       style="background: color-mix(in srgb, var(--surface-high) 90%, transparent); box-shadow: var(--shadow-pop);">
+    <span id="mobileLiquid" class="liquid-indicator liquid-mobile" aria-hidden="true"></span>
+    <button data-mnav="home" onclick="navigate('home')" title="Trang chủ" class="mnav-btn flex flex-col items-center gap-0.5 px-3.5 py-1.5 rounded-full transition-all duration-300">
+      <span class="material-symbols-rounded text-[22px]">home</span>
+      <span class="nav-label text-[10.5px] font-semibold whitespace-nowrap">Trang chủ</span>
+    </button>
+    <button data-mnav="phys" onclick="navigate('phys')" title="Lý" class="mnav-btn flex flex-col items-center gap-0.5 px-3.5 py-1.5 rounded-full transition-all duration-300">
+      <span class="material-symbols-rounded text-[22px]">bolt</span>
+      <span class="nav-label text-[10.5px] font-semibold whitespace-nowrap">Lý</span>
+    </button>
+    <button data-mnav="chem" onclick="navigate('chem')" title="Hóa" class="mnav-btn flex flex-col items-center gap-0.5 px-3.5 py-1.5 rounded-full transition-all duration-300">
+      <span class="material-symbols-rounded text-[22px]">biotech</span>
+      <span class="nav-label text-[10.5px] font-semibold whitespace-nowrap">Hóa</span>
+    </button>
+    <button data-mnav="bio" onclick="navigate('bio')" title="Sinh" class="mnav-btn flex flex-col items-center gap-0.5 px-3.5 py-1.5 rounded-full transition-all duration-300">
+      <span class="material-symbols-rounded text-[22px]">eco</span>
+      <span class="nav-label text-[10.5px] font-semibold whitespace-nowrap">Sinh</span>
+    </button>
+    <button data-mnav="essay" onclick="navigate('essay')" title="Tự luận" class="mnav-btn flex flex-col items-center gap-0.5 px-3.5 py-1.5 rounded-full transition-all duration-300">
+      <span class="material-symbols-rounded text-[22px]">menu_book</span>
+      <span class="nav-label text-[10.5px] font-semibold whitespace-nowrap">Tự luận</span>
+    </button>
+  </nav>
+
+  <!-- Custom Confirm Modal (No browser alert/confirm) -->
+  <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/45 backdrop-blur-sm">
+    <div class="m3-card max-w-sm w-full p-6 animate-in">
+      <div class="w-12 h-12 rounded-2xl flex items-center justify-center mb-4" style="background: var(--bad-bg); color: var(--bad);">
+        <span class="material-symbols-rounded text-[26px]">restart_alt</span>
+      </div>
+      <h3 id="confirmTitle" class="text-lg font-extrabold mb-1.5">Làm lại tiến trình?</h3>
+      <p id="confirmMessage" class="text-sm mb-6" style="color: var(--ink-muted);">Toàn bộ câu trả lời đã chọn ở phần này sẽ được xóa để bạn luyện lại từ đầu.</p>
+      <div class="flex items-center justify-end gap-2">
+        <button onclick="closeConfirm()" class="m3-btn px-5 py-2.5 text-sm font-semibold" style="background: var(--surface); color: var(--ink);">Hủy</button>
+        <button id="confirmOkBtn" class="m3-btn px-5 py-2.5 text-sm font-bold" style="background: var(--bad); color: #fff;">Xóa &amp; làm lại</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Message -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300">
+    <div id="toastInner" class="px-5 py-2.5 rounded-full text-sm font-semibold shadow-lg flex items-center gap-2"
+         style="background: var(--ink); color: var(--bg);"></div>
+  </div>
+
+  <!-- Custom Material 3 Expressive Floating Scrollbar -->
+  <div id="customScrollTrack" class="m3-scroll-track" aria-hidden="true">
+    <div class="m3-scroll-rail"></div>
+    <div id="customScrollThumb" class="m3-scroll-thumb"></div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       DỮ LIỆU ĐỀ CƯƠNG ÔN TẬP KHTN 9 (TRÍCH XUẤT ĐẦY ĐỦ TỪ 5 ẢNH)
+       Lưu ý: Đáp án đúng đã được kiểm chứng khoa học (một số chỗ khoanh
+       bút chì trên đề gốc bị nhầm, đặc biệt ở Sinh học câu 4 và câu 5).
+    ===================================================================== */
+    const SECTIONS = {
+      phys: {
+        id: 'phys',
+        name: 'Vật Lý',
+        shortName: 'Lý',
+        icon: 'bolt',
+        colorVar: '--phys',
+        bgVar: '--phys-bg',
+        subtitle: 'Cơ năng, công suất, khúc xạ ánh sáng & thấu kính',
+        questions: [
+          {
+            q: 'Dụng cụ nào sau đây không thuộc nhóm dụng cụ thí nghiệm quang học?',
+            options: [
+              'Cuộn dây dẫn có hai đèn LED.',
+              'Nguồn sáng.',
+              'Bán trụ và bảng chia độ.',
+              'Bộ dụng cụ tìm hiểu tính chất ảnh qua thấu kính.'
+            ],
+            answer: 0,
+            explain: 'Cuộn dây dẫn có hai đèn LED thuộc thí nghiệm điện từ học (cảm ứng điện từ), không phải quang học.'
+          },
+          {
+            q: 'Dụng cụ nào sau đây dùng để đo góc tới và góc khúc xạ trong thí nghiệm quang học?',
+            options: ['Cân điện tử.', 'Bảng chia độ.', 'Nhiệt kế.', 'Ống đong.'],
+            answer: 1,
+            explain: 'Bảng chia độ (bảng đo góc) dùng để đọc trực tiếp góc tới i và góc khúc xạ r.'
+          },
+          {
+            q: 'Công thức tính thế năng trọng trường của vật ở gần mặt đất là (P là trọng lượng vật, h là độ cao so với mốc thế năng):',
+            options: ['Wₜ = Ph.', 'Wₜ = mv.', 'Wₜ = ½mv².', 'Wₜ = mg/h.'],
+            answer: 0,
+            explain: 'Thế năng trọng trường Wₜ = P·h = 10·m·h.'
+          },
+          {
+            q: 'Công thức tính động năng của vật có khối lượng m và tốc độ v là:',
+            options: ['Wđ = mv.', 'Wđ = mv².', 'Wđ = ½m²v.', 'Wđ = ½mv².'],
+            answer: 3,
+            explain: 'Động năng của vật tỉ lệ thuận với khối lượng m và bình phương tốc độ v: Wđ = ½mv².'
+          },
+          {
+            q: 'Hai dạng năng lượng hợp thành cơ năng của vật là:',
+            options: [
+              'Nhiệt năng và điện năng.',
+              'Động năng và thế năng.',
+              'Quang năng và hóa năng.',
+              'Điện năng và động năng.'
+            ],
+            answer: 1,
+            explain: 'Cơ năng gồm hai dạng cơ bản là động năng và thế năng.'
+          },
+          {
+            q: 'Cơ năng của một vật bằng:',
+            options: [
+              'Hiệu của động năng và thế năng của vật.',
+              'Hiệu của thế năng và động năng của vật.',
+              'Tổng động năng và thế năng của vật.',
+              'Tích của động năng và thế năng của vật.'
+            ],
+            answer: 2,
+            explain: 'Cơ năng W = Wđ + Wₜ (tổng động năng và thế năng).'
+          },
+          {
+            q: 'Đơn vị nào sau đây là đơn vị đo công?',
+            options: ['Oát (W).', 'Jun (J).', 'Newton (N).', 'Pascal (Pa).'],
+            answer: 1,
+            explain: 'Đơn vị đo công (và năng lượng) trong hệ SI là Jun (J).'
+          },
+          {
+            q: 'Đơn vị nào sau đây là đơn vị đo công suất?',
+            options: ['Jun (J).', 'Newton (N).', 'Oát (W).', 'Pascal (Pa).'],
+            answer: 2,
+            explain: 'Công suất P = A/t có đơn vị là Oát (W), với 1 W = 1 J/s.'
+          },
+          {
+            q: 'Trong thí nghiệm, chiếu tia sáng xiên từ không khí vào nước. Quan sát thấy tia sáng đổi hướng tại mặt phân cách. Kết quả này chứng tỏ điều gì?',
+            options: [
+              'Tia sáng có thể bị lệch khỏi phương truyền ban đầu khi truyền sang môi trường khác.',
+              'Ánh sáng không truyền được trong nước.',
+              'Ánh sáng luôn bị phản xạ hoàn toàn.',
+              'Tia sáng luôn truyền thẳng qua mặt phân cách.'
+            ],
+            answer: 0,
+            explain: 'Đây là hiện tượng khúc xạ ánh sáng: tia sáng bị gãy khúc khi truyền xiên góc qua mặt phân cách giữa hai môi trường trong suốt khác nhau.'
+          },
+          {
+            q: 'Thủy tinh có chiết suất 1,5; nước có chiết suất 1,33. Nhận xét nào đúng về tốc độ truyền ánh sáng trong hai môi trường này?',
+            options: [
+              'Bằng nhau.',
+              'Trong thủy tinh nhỏ hơn trong nước.',
+              'Trong thủy tinh lớn hơn trong nước.',
+              'Không thể so sánh từ chiết suất.'
+            ],
+            answer: 1,
+            explain: 'Theo công thức n = c/v, chiết suất n càng lớn thì tốc độ truyền ánh sáng v càng nhỏ. Vì 1,5 > 1,33 nên tốc độ ánh sáng trong thủy tinh nhỏ hơn trong nước.'
+          },
+          {
+            q: 'Tiêu điểm chính của thấu kính là điểm nào?',
+            options: [
+              'Điểm nằm tại quang tâm của thấu kính.',
+              'Điểm mà chùm tia tới song song với trục chính hội tụ hoặc có đường kéo dài đi qua sau khi qua thấu kính.',
+              'Điểm bất kì nằm trên rìa của thấu kính.',
+              'Điểm nằm chính giữa khoảng cách từ vật đến thấu kính.'
+            ],
+            answer: 1,
+            explain: 'Chùm tia tới song song với trục chính cho chùm tia ló hội tụ tại F (thấu kính hội tụ) hoặc có đường kéo dài đi qua F (thấu kính phân kì).'
+          },
+          {
+            q: 'Tiêu cự của thấu kính được xác định như thế nào?',
+            options: [
+              'Là khoảng cách từ vật sáng đến quang tâm của thấu kính.',
+              'Là khoảng cách từ quang tâm đến tiêu điểm chính của thấu kính.',
+              'Là khoảng cách từ thấu kính đến màn chắn hứng ảnh.',
+              'Là đường kính của thấu kính.'
+            ],
+            answer: 1,
+            explain: 'Tiêu cự f = OF = OF\', là khoảng cách từ quang tâm O đến tiêu điểm chính.'
+          },
+          {
+            q: 'Khoảng cách giữa hai tiêu điểm chính F và F\' của một thấu kính phân kì có tiêu cự f bằng:',
+            options: ['f.', '2f.', '4f.', '0,5f.'],
+            answer: 1,
+            explain: 'F và F\' nằm đối xứng nhau qua quang tâm O và mỗi điểm cách O một đoạn f, nên khoảng cách FF\' = 2f.'
+          },
+          {
+            q: 'Trục chính của một thấu kính là đường thẳng:',
+            options: [
+              'đi qua quang tâm O và vuông góc với bề mặt của thấu kính.',
+              'bất kì đi qua quang tâm O của thấu kính.',
+              'tiếp xúc với mặt bên của thấu kính tại quang tâm O.',
+              'đi qua tiêu điểm chính và song song với bề mặt thấu kính.'
+            ],
+            answer: 0,
+            explain: 'Mỗi thấu kính chỉ có một trục chính đi qua quang tâm O và vuông góc với mặt phẳng thấu kính.'
+          }
+        ]
+      },
+
+      chem: {
+        id: 'chem',
+        name: 'Hóa Học',
+        shortName: 'Hóa',
+        icon: 'biotech',
+        colorVar: '--chem',
+        bgVar: '--chem-bg',
+        subtitle: 'Kim loại, phi kim, hợp chất hữu cơ & alkane',
+        questions: [
+          {
+            q: 'Khi cho các kim loại magnesium (Mg), zinc (Zn), iron (Fe) và copper (Cu) lần lượt vào dung dịch hydrochloric acid (HCl) loãng, hiện tượng nào sau đây xảy ra đúng?',
+            options: [
+              'Cả bốn kim loại đều phản ứng, giải phóng khí hydrogen.',
+              'Mg, Zn, Fe phản ứng giải phóng khí hydrogen; Cu không phản ứng.',
+              'Chỉ có Mg và Cu phản ứng giải phóng khí hydrogen.',
+              'Chỉ có Cu phản ứng, giải phóng khí hydrogen.'
+            ],
+            answer: 1,
+            explain: 'Mg, Zn, Fe đứng trước H trong dãy hoạt động hóa học nên tác dụng với dung dịch HCl sinh khí H₂; Cu đứng sau H nên không phản ứng.'
+          },
+          {
+            q: 'Dãy hoạt động hóa học của kim loại được sắp xếp theo chiều giảm dần mức độ hoạt động hóa học như thế nào?',
+            options: [
+              'K, Na, Ca, Mg, Al, Zn, Fe, Pb, H, Cu, Ag, Au.',
+              'K, Na, Mg, Ca, Al, Zn, Fe, Pb, H, Cu, Ag, Au.',
+              'Na, K, Ca, Mg, Al, Fe, Zn, Pb, H, Cu, Ag, Au.',
+              'K, Ca, Na, Mg, Al, Zn, Pb, Fe, H, Cu, Ag, Au.'
+            ],
+            answer: 0,
+            explain: 'Mẹo nhớ: Khi Nào Cần May Áo Giáp Sắt Nên Sang Phố Hỏi Cửa Hàng Á Phi Âu (K, Na, Ca, Mg, Al, Zn, Fe, Pb, H, Cu, Ag, Au).'
+          },
+          {
+            q: 'Trong dãy hoạt động hóa học của kim loại, nguyên tố nào được đặt trong ngoặc đơn làm mốc so sánh?',
+            options: ['Cu.', 'H.', 'Fe.', 'Al.'],
+            answer: 1,
+            explain: 'Hydrogen (H) là phi kim được đặt trong ngoặc đơn làm mốc để phân biệt kim loại có/không phản ứng với dung dịch acid (HCl, H₂SO₄ loãng).'
+          },
+          {
+            q: 'Trong dãy hoạt động hóa học của kim loại (K, Na, Ca, Mg, Al, Zn, Fe, Pb, (H), Cu, Ag, Au), kim loại nào sau đây có mức độ hoạt động hóa học mạnh nhất?',
+            options: ['Potassium (K).', 'Gold (Au).', 'Iron (Fe).', 'Copper (Cu).'],
+            answer: 0,
+            explain: 'K đứng đầu dãy hoạt động hóa học đã cho nên hoạt động hóa học mạnh nhất.'
+          },
+          {
+            q: 'Trong dãy hoạt động hóa học của kim loại, kim loại nào đứng trước hydrogen (H)?',
+            options: ['Cu.', 'Ag.', 'Fe.', 'Au.'],
+            answer: 2,
+            explain: 'Fe (sắt) đứng trước H; còn Cu, Ag, Au đều đứng sau H.'
+          },
+          {
+            q: 'Thành phần chính của thép là:',
+            options: [
+              'Sắt và carbon (hàm lượng carbon dưới 2%).',
+              'Sắt và carbon (hàm lượng carbon từ 2% đến 5%).',
+              'Đồng và thiếc.',
+              'Nhôm và đồng.'
+            ],
+            answer: 0,
+            explain: 'Thép chứa sắt và dưới 2% carbon (còn gang chứa từ 2% đến 5% carbon).'
+          },
+          {
+            q: 'Hợp kim duralumin (đuy-ra) nhẹ và bền chắc, được ứng dụng rộng rãi trong công nghiệp chế tạo máy bay, tàu vũ trụ có kim loại cơ bản là gì?',
+            options: ['Aluminium (Al).', 'Iron (Fe).', 'Copper (Cu).', 'Gold (Au).'],
+            answer: 0,
+            explain: 'Duralumin là hợp kim của nhôm (Al) với đồng, magnesium và manganese.'
+          },
+          {
+            q: 'Than (carbon) được sử dụng trong đời sống chủ yếu để làm gì?',
+            options: [
+              'Khử trùng nước sinh hoạt.',
+              'Làm nhiên liệu và chất hấp phụ.',
+              'Sản xuất phân bón hóa học.',
+              'Sản xuất thuốc sát trùng.'
+            ],
+            answer: 1,
+            explain: 'Than dùng làm nhiên liệu đốt cháy và than hoạt tính có tính hấp phụ cao (lọc nước, mặt nạ phòng độc...).'
+          },
+          {
+            q: 'Ứng dụng nào sau đây là của đơn chất phi kim trong đời sống và sản xuất?',
+            options: [
+              'Sulfur (S) dùng sản xuất sulfuric acid, lưu hóa cao su; chlorine (Cl₂) dùng khử trùng nước sinh hoạt.',
+              'Sulfur (S) dùng làm lõi dây dẫn điện cao thế; graphite dùng làm khung kết cấu nhà.',
+              'Chlorine (Cl₂) dùng làm dầu bôi trơn động cơ.',
+              'Carbon dạng than đá dùng làm lớp cách điện cho dây dẫn điện.'
+            ],
+            answer: 0,
+            explain: 'S dùng để sản xuất H₂SO₄ và lưu hóa cao su; Cl₂ dùng khử trùng nước sinh hoạt, tẩy trắng.'
+          },
+          {
+            q: 'Khi so sánh với kim loại, đa số phi kim có đặc điểm nào sau đây?',
+            options: [
+              'Dẫn điện tốt, nhiệt độ nóng chảy rất cao và có ánh kim rõ rệt.',
+              'Không dẫn điện (trừ một số trường hợp đặc biệt như graphite), nhiệt độ nóng chảy và nhiệt độ sôi thường thấp hơn kim loại.',
+              'Có khối lượng riêng lớn hơn hẳn kim loại.',
+              'Có tính dẻo cao, dễ dát mỏng và kéo sợi.'
+            ],
+            answer: 1,
+            explain: 'Đa số phi kim không dẫn điện (ngoại lệ graphite/than chì), không có tính dẻo và có nhiệt độ nóng chảy/sôi thấp hơn kim loại.'
+          },
+          {
+            q: 'Hợp chất hữu cơ là:',
+            options: [
+              'Hợp chất khó tan trong nước.',
+              'Hợp chất của carbon và một số nguyên tố khác trừ N, Cl, O.',
+              'Hợp chất của carbon trừ CO, CO₂, H₂CO₃, muối carbonate kim loại...',
+              'Hợp chất có nhiệt độ sôi cao.'
+            ],
+            answer: 2,
+            explain: 'Hợp chất hữu cơ là hợp chất của carbon (trừ CO, CO₂, H₂CO₃, muối carbonate, cyanide...).'
+          },
+          {
+            q: 'Hợp chất hữu cơ được phân loại sơ bộ thành hai nhóm chính nào?',
+            options: [
+              'Hydrocarbon và dẫn xuất của hydrocarbon.',
+              'Oxide acid và oxide base.',
+              'Muối trung hòa và muối acid.',
+              'Alkane và alkene.'
+            ],
+            answer: 0,
+            explain: 'Hai loại chính của hợp chất hữu cơ là hydrocarbon (chỉ chứa C, H) và dẫn xuất của hydrocarbon (chứa thêm O, N, Cl...).'
+          },
+          {
+            q: 'Ngành hóa học chuyên nghiên cứu về các hợp chất hữu cơ được gọi là gì?',
+            options: ['Hóa học vô cơ.', 'Hóa học hữu cơ.', 'Hóa học phân tích.', 'Hóa học lí thuyết.'],
+            answer: 1,
+            explain: 'Hóa học hữu cơ là ngành chuyên nghiên cứu về hợp chất hữu cơ.'
+          },
+          {
+            q: 'Công thức cấu tạo của hợp chất hữu cơ cho biết:',
+            options: [
+              'Thành phần phân tử.',
+              'Trật tự liên kết giữa các nguyên tử trong phân tử.',
+              'Thành phần phân tử và trật tự liên kết giữa các nguyên tử trong phân tử.',
+              'Thành phần phân tử và sự tham gia liên kết với các hợp chất khác.'
+            ],
+            answer: 2,
+            explain: 'Công thức cấu tạo biểu diễn đầy đủ thành phần phân tử và trật tự liên kết giữa các nguyên tử.'
+          },
+          {
+            q: 'Trong các chất sau, chất nào thuộc dãy alkane?',
+            options: ['C₂H₄.', 'C₂H₂.', 'C₃H₈.', 'C₂H₅OH.'],
+            answer: 2,
+            explain: 'Alkane có công thức chung CₙH₂ₙ₊₂ (n ≥ 1). Với n = 3 ta có C₃H₈ (propane).'
+          },
+          {
+            q: 'Alkane là những hydrocarbon mạch hở mà trong phân tử chỉ có loại liên kết nào?',
+            options: [
+              'Chỉ có liên kết đơn.',
+              'Có liên kết đôi C=C.',
+              'Có liên kết ba C≡C.',
+              'Có liên kết ion giữa nguyên tử C và H.'
+            ],
+            answer: 0,
+            explain: 'Phân tử alkane chỉ chứa các liên kết đơn (C–C và C–H).'
+          },
+          {
+            q: 'Một alkane có công thức cấu tạo thu gọn CH₃—CH₂—CH₂—CH₃. Tên gọi của alkane này là:',
+            options: ['Methane.', 'Propane.', 'Butane.', 'Ethane.'],
+            answer: 2,
+            explain: 'Mạch có 4 nguyên tử carbon (C₄H₁₀) → tên gọi là Butane (1C: methane, 2C: ethane, 3C: propane, 4C: butane).'
+          }
+        ]
+      },
+
+      bio: {
+        id: 'bio',
+        name: 'Sinh Học',
+        shortName: 'Sinh',
+        icon: 'eco',
+        colorVar: '--bio',
+        bgVar: '--bio-bg',
+        subtitle: 'Tái bản DNA, mã di truyền, đột biến gene & nguyên phân',
+        questions: [
+          {
+            q: 'Sau quá trình tái bản, sản phẩm tạo thành là gì?',
+            options: [
+              'DNA con giống DNA mẹ.',
+              'RNA con giống RNA mẹ.',
+              'Protein con giống protein mẹ.',
+              'Tế bào giống DNA mẹ.'
+            ],
+            answer: 0,
+            explain: 'Tái bản DNA tạo ra 2 phân tử DNA con giống hệt nhau và giống hệt DNA mẹ.'
+          },
+          {
+            q: 'Quá trình nào tạo DNA con?',
+            options: [
+              'Phiên mã tạo DNA mới.',
+              'Tái bản tạo DNA con.',
+              'Dịch mã tạo DNA con.',
+              'Nguyên phân tạo DNA con.'
+            ],
+            answer: 1,
+            explain: 'Tái bản (nhân đôi) DNA là quá trình tạo ra DNA con theo nguyên tắc bổ sung và bán bảo toàn.'
+          },
+          {
+            q: 'Mã di truyền có chức năng chủ yếu gì?',
+            options: [
+              'Mã hóa nucleotide trên DNA.',
+              'Mã hóa amino acid protein.',
+              'Quy định chuỗi amino acid.',
+              'Quy định cấu trúc màng.'
+            ],
+            answer: 1,
+            explain: 'Mỗi bộ ba mã di truyền mã hóa một loại amino acid (hoặc tín hiệu kết thúc) để tổng hợp chuỗi polypeptide/protein.'
+          },
+          {
+            q: 'Mỗi bộ ba mã di truyền gồm mấy nucleotide?',
+            options: [
+              'Hai nucleotide liên tiếp nhau.',
+              'Bốn nucleotide liên tiếp nhau.',
+              'Năm nucleotide liên tiếp nhau.',
+              'Ba nucleotide liên tiếp nhau.'
+            ],
+            answer: 3,
+            explain: 'Chú ý trên đề gốc có khoanh nhầm C! Đáp án đúng là D: mỗi bộ ba mã di truyền gồm 3 nucleotide liên tiếp nhau.'
+          },
+          {
+            q: 'Bộ ba mã di truyền được đọc trên phân tử nào?',
+            options: [
+              'Trên mRNA khi dịch mã.',
+              'Trên DNA khi tái bản.',
+              'Trên tRNA khi phiên mã.',
+              'Trên protein khi dịch mã.'
+            ],
+            answer: 0,
+            explain: 'Chú ý trên đề gốc có khoanh nhầm D! Đáp án đúng là A: bộ ba (codon) được ribosome đọc trên mRNA trong quá trình dịch mã.'
+          },
+          {
+            q: 'Đơn vị cơ bản của mã di truyền là gì?',
+            options: [
+              'Một amino acid trong protein.',
+              'Một bộ ba trên mRNA.',
+              'Một nucleotide trên mRNA.',
+              'Một gene trên DNA.'
+            ],
+            answer: 1,
+            explain: 'Đơn vị cơ bản của mã di truyền là một bộ ba nucleotide liên tiếp (codon) trên mRNA.'
+          },
+          {
+            q: 'Vì sao bốn loại nucleotide tạo nhiều mã?',
+            options: [
+              'Bốn nucleotide tạo nhiều bộ ba.',
+              'Bốn nucleotide chỉ tạo bốn mã.',
+              'Bốn nucleotide tạo một mã.',
+              'Bốn nucleotide không tạo mã.'
+            ],
+            answer: 0,
+            explain: 'Từ 4 loại nucleotide (A, U, G, C) tổ hợp thành bộ ba tạo ra 4³ = 64 bộ ba mã di truyền khác nhau.'
+          },
+          {
+            q: 'Ví dụ nào dưới đây thể hiện đột biến gene?',
+            options: [
+              'Bạch tạng do đột biến gene.',
+              'Huyết áp cao do nguyên phân.',
+              'Cận thị do giảm phân.',
+              'Sốt cao do phiên mã.'
+            ],
+            answer: 0,
+            explain: 'Bệnh bạch tạng ở người là ví dụ điển hình do đột biến gene lặn làm mất khả năng tổng hợp sắc tố melanin.'
+          },
+          {
+            q: 'Điểm khác biệt về số tế bào con là gì?',
+            options: [
+              'Nguyên phân tạo hai tế bào.',
+              'Nguyên phân tạo bốn tế bào.',
+              'Nguyên phân tạo ba tế bào.',
+              'Nguyên phân tạo tám tế bào.'
+            ],
+            answer: 0,
+            explain: 'Từ 1 tế bào mẹ ban đầu, nguyên phân tạo 2 tế bào con giống nhau (còn giảm phân tạo 4 tế bào con).'
+          }
+        ]
+      }
+    };
+
+    const ESSAYS = [
+      {
+        subject: 'Vật Lý',
+        colorVar: '--phys',
+        bgVar: '--phys-bg',
+        title: 'Câu 15: Dựng ảnh qua thấu kính hội tụ (f = 2 cm, OA = 4 cm, AB = 1,5 cm)',
+        answer: '• Vì d = OA = 4 cm = 2f nên ảnh A\'B\' là ảnh thật, ngược chiều với vật, bằng vật (A\'B\' = AB = 1,5 cm) và nằm cách thấu kính một khoảng OA\' = 4 cm (= 2f).\n• Khi vẽ trên giấy ô vuông (1 ô = 1 cm): đặt O ở gốc, F và F\' cách O 2 ô, vật AB cách O 4 ô cao 1,5 ô.'
+      },
+      {
+        subject: 'Vật Lý',
+        colorVar: '--phys',
+        bgVar: '--phys-bg',
+        title: 'Câu 16: Thấu kính hội tụ (h = 1 cm, f = 12 cm, OA = 36 cm)',
+        answer: '• Áp dụng công thức thấu kính: 1/f = 1/d + 1/d\' ⇒ 1/12 = 1/36 + 1/d\' ⇒ 1/d\' = 2/36 = 1/18 ⇒ OA\' = d\' = 18 cm.\n• Chiều cao ảnh: A\'B\' = h · (d\'/d) = 1 · (18/36) = 0,5 cm.\n• Tính chất ảnh: ảnh thật, ngược chiều với vật, nhỏ hơn vật (bằng một nửa vật).'
+      },
+      {
+        subject: 'Hóa Học',
+        colorVar: '--chem',
+        bgVar: '--chem-bg',
+        title: 'Câu 1: 3,7185 L khí ethylene (đkc) vào 150 mL dung dịch Br₂ loãng',
+        answer: 'a) PTHH: C₂H₄ + Br₂ → C₂H₄Br₂\nb) n(C₂H₄) = 3,7185 / 24,79 = 0,15 mol.\nTheo PTHH: n(Br₂) = n(C₂H₄) = 0,15 mol.\nV = 150 mL = 0,15 L ⇒ CM(Br₂) = 0,15 / 0,15 = 1 M.'
+      },
+      {
+        subject: 'Hóa Học',
+        colorVar: '--chem',
+        bgVar: '--chem-bg',
+        title: 'Câu 2: 4,958 L khí ethylene (đkc) vào dung dịch Br₂ 0,2 M',
+        answer: 'a) PTHH: C₂H₄ + Br₂ → C₂H₄Br₂\nb) n(C₂H₄) = 4,958 / 24,79 = 0,2 mol ⇒ n(Br₂) = 0,2 mol.\nThể tích dung dịch Br₂ cần dùng: V = n / CM = 0,2 / 0,2 = 1 L (1000 mL).'
+      },
+      {
+        subject: 'Hóa Học',
+        colorVar: '--chem',
+        bgVar: '--chem-bg',
+        title: 'Câu 3 & 4: Phản ứng mất màu nước brom & phân biệt C₂H₄ và CH₄',
+        answer: '• Câu 3: C₂H₄ + Br₂ → C₂H₄Br₂. Đây là phản ứng cộng.\n• Câu 4: Dẫn từng khí vào dung dịch Br₂:\n  - Bình làm mất màu vàng nâu của nước Br₂ là ethylene (C₂H₄). PTHH: C₂H₄ + Br₂ → C₂H₄Br₂.\n  - Bình không làm mất màu nước Br₂ là methane (CH₄).'
+      },
+      {
+        subject: 'Sinh Học',
+        colorVar: '--bio',
+        bgVar: '--bio-bg',
+        title: 'Câu 1–3 (Có sẵn đáp án trong đề) & Câu 4: Vì sao chỉ dựa vào số lượng NST chưa đủ khẳng định hai loài có cùng bộ NST?',
+        answer: '• Vì ngoài số lượng, bộ NST đặc trưng của mỗi loài còn phụ thuộc vào hình dạng (hình thái) và cấu trúc (trình tự gene trên NST). Hai loài khác nhau vẫn có thể có cùng số lượng NST nhưng hình dạng và cấu trúc NST hoàn toàn khác nhau.'
+      }
+    ];
+
+    /* =====================================================================
+       STATE & PERSISTENCE (localStorage)
+    ===================================================================== */
+    const STORAGE_KEY = 'khtn9_m3e_progress_v1';
+    const THEME_KEY = 'khtn9_m3e_theme';
+    const SOUND_KEY = 'khtn9_m3e_sound';
+    const HIDE_LABELS_KEY = 'khtn9_m3e_hide_nav_labels';
+    const VIEW_MODE_KEY = 'khtn9_m3e_quiz_view_mode';
+    const NAV_ORDER = ['home', 'phys', 'chem', 'bio', 'essay'];
+
+    let state = {
+      route: 'home', // 'home' | 'phys' | 'chem' | 'bio' | 'essay'
+      currentIndex: { phys: 0, chem: 0, bio: 0 },
+      answers: { phys: {}, chem: {}, bio: {} }, // { [idx]: selectedOptionIndex }
+      quizViewMode: 'single', // 'single' | 'list'
+      slideDir: 0, // 1 = from right, -1 = from left, 0 = default
+      filterWrongOnly: false,
+      soundEnabled: true,
+      hideNavLabels: true,
+      pendingConfirm: null
+    };
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && parsed.route && NAV_ORDER.includes(parsed.route)) {
+            state.route = parsed.route;
+          }
+          if (parsed && parsed.answers) {
+            state.answers = {
+              phys: parsed.answers.phys || {},
+              chem: parsed.answers.chem || {},
+              bio: parsed.answers.bio || {}
+            };
+          }
+          if (parsed && parsed.currentIndex) {
+            state.currentIndex = {
+              phys: parsed.currentIndex.phys || 0,
+              chem: parsed.currentIndex.chem || 0,
+              bio: parsed.currentIndex.bio || 0
+            };
+          }
+        }
+        const savedSound = localStorage.getItem(SOUND_KEY);
+        if (savedSound !== null) state.soundEnabled = savedSound === 'true';
+
+        const savedViewMode = localStorage.getItem(VIEW_MODE_KEY);
+        if (savedViewMode === 'list' || savedViewMode === 'single') {
+          state.quizViewMode = savedViewMode;
+        }
+
+        const savedHideLabels = localStorage.getItem(HIDE_LABELS_KEY);
+        if (savedHideLabels === 'false') {
+          state.hideNavLabels = false;
+          document.body.classList.remove('hide-nav-labels');
+        } else {
+          state.hideNavLabels = true;
+          document.body.classList.add('hide-nav-labels');
+        }
+
+        const savedTheme = localStorage.getItem(THEME_KEY);
+        if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {
+        console.warn('Could not load saved state:', e);
+      }
+      updateThemeIcon();
+      updateSoundIcon();
+      updateLabelToggleIcon();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          route: state.route,
+          answers: state.answers,
+          currentIndex: state.currentIndex,
+          updatedAt: Date.now()
+        }));
+      } catch (e) {
+        console.warn('Could not save state:', e);
+      }
+    }
+
+    function updateThemeIcon() {
+      const icon = document.getElementById('themeIcon');
+      if (icon) icon.textContent = document.documentElement.classList.contains('dark') ? 'light_mode' : 'dark_mode';
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light'); } catch (e) {}
+      updateThemeIcon();
+    }
+
+    function updateSoundIcon() {
+      const icon = document.getElementById('soundIcon');
+      if (icon) icon.textContent = state.soundEnabled ? 'volume_up' : 'volume_off';
+    }
+
+    function toggleSound() {
+      state.soundEnabled = !state.soundEnabled;
+      try { localStorage.setItem(SOUND_KEY, String(state.soundEnabled)); } catch (e) {}
+      updateSoundIcon();
+      showToast(state.soundEnabled ? 'Đã bật âm thanh' : 'Đã tắt âm thanh', state.soundEnabled ? 'volume_up' : 'volume_off');
+    }
+
+    function updateLabelToggleIcon() {
+      const icon = document.getElementById('labelToggleIcon');
+      if (icon) icon.textContent = state.hideNavLabels ? 'label_off' : 'label';
+    }
+
+    function syncLiquidDuringTransition(durationMs = 420) {
+      const start = performance.now();
+      const tick = (now) => {
+        updateLiquidIndicators(false);
+        if (now - start < durationMs) {
+          requestAnimationFrame(tick);
+        } else {
+          updateLiquidIndicators(false);
+        }
+      };
+      requestAnimationFrame(tick);
+    }
+
+    function toggleNavLabels() {
+      state.hideNavLabels = !state.hideNavLabels;
+      document.body.classList.toggle('hide-nav-labels', state.hideNavLabels);
+      try { localStorage.setItem(HIDE_LABELS_KEY, String(state.hideNavLabels)); } catch (e) {}
+      updateLabelToggleIcon();
+      // Đồng bộ cục liquid liên tục trong suốt lúc nút kéo dãn / thục lùi
+      syncLiquidDuringTransition(420);
+      showToast(state.hideNavLabels ? 'Đã ẩn tên nút điều hướng' : 'Đã hiện tên nút điều hướng', state.hideNavLabels ? 'label_off' : 'label');
+    }
+
+    function playChime(isCorrect) {
+      if (!state.soundEnabled) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = isCorrect ? 'sine' : 'triangle';
+        osc.frequency.setValueAtTime(isCorrect ? 523.25 : 220, ctx.currentTime);
+        if (isCorrect) {
+          osc.frequency.exponentialRampToValueAtTime(659.25, ctx.currentTime + 0.12);
+        } else {
+          osc.frequency.exponentialRampToValueAtTime(175, ctx.currentTime + 0.16);
+        }
+        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.26);
+      } catch (e) {}
+    }
+
+    const liquidControllers = {};
+
+    function createLiquidController(navId, indicatorId, btnSelector, routeAttr) {
+      const nav = document.getElementById(navId);
+      const pill = document.getElementById(indicatorId);
+      if (!nav || !pill) return null;
+
+      // Trạng thái lò xo vật lý (vị trí, kích thước, độ phồng & vận tốc)
+      const phys = {
+        x: 0, y: 0, w: 0, h: 0,
+        vx: 0, vy: 0, vw: 0, vh: 0,
+        tx: 0, ty: 0, tw: 0, th: 0,
+        lift: 0, vlift: 0, tlift: 0,
+        squash: 0, vsquash: 0,
+        sx: 1, vsx: 0,
+        sy: 1, vsy: 0,
+        nx: 0, vnx: 0,
+        nsx: 1, vnsx: 0,
+        nsy: 1, vnsy: 0,
+        edgeBias: 0,
+        rafId: null,
+        initialized: false,
+        dragging: false,
+        lastFrame: 0
+      };
+
+      const getButtons = () => Array.from(nav.querySelectorAll(btnSelector));
+
+      const getBounds = (w) => {
+        const buttons = getButtons();
+        if (!buttons.length) return { minX: 0, maxX: 0 };
+        const navRect = nav.getBoundingClientRect();
+        const firstRect = buttons[0].getBoundingClientRect();
+        const lastRect = buttons[buttons.length - 1].getBoundingClientRect();
+        const minX = firstRect.left - navRect.left - nav.clientLeft;
+        const maxX = Math.max(minX, (lastRect.right - navRect.left - nav.clientLeft) - w);
+        return { minX, maxX };
+      };
+
+      const measureBtn = (el) => {
+        const navRect = nav.getBoundingClientRect();
+        const r = el.getBoundingClientRect();
+        if (navRect.width === 0 || r.width === 0 || r.height === 0) return null;
+        return {
+          x: r.left - navRect.left - nav.clientLeft,
+          y: r.top - navRect.top - nav.clientTop,
+          w: r.width,
+          h: r.height
+        };
+      };
+
+      const applyVisual = () => {
+        // Cố định transform-origin ở tâm để không bao giờ bị nhảy/giật khi đổi hướng kéo
+        pill.style.transformOrigin = 'center center';
+        pill.style.width = `${phys.w.toFixed(2)}px`;
+        pill.style.height = `${phys.h.toFixed(2)}px`;
+        pill.style.transform = `translate3d(${phys.x.toFixed(2)}px, ${phys.y.toFixed(2)}px, 0) scale(${phys.sx.toFixed(4)}, ${phys.sy.toFixed(4)})`;
+        pill.style.opacity = '1';
+        pill.dataset.x = String(phys.x);
+
+        // Phản hồi mềm mại, đồng bộ của khung thanh điều hướng (lò xo riêng, không giật)
+        const isMobileNav = navId === 'mobileNav';
+        nav.style.transformOrigin = 'center center';
+        nav.style.transform = isMobileNav
+          ? `translate3d(calc(-50% + ${phys.nx.toFixed(2)}px), 0, 0) scale(${phys.nsx.toFixed(4)}, ${phys.nsy.toFixed(4)})`
+          : `translate3d(${phys.nx.toFixed(2)}px, 0, 0) scale(${phys.nsx.toFixed(4)}, ${phys.nsy.toFixed(4)})`;
+      };
+
+      const step = (now) => {
+        const dt = Math.min(0.028, Math.max(0.004, (now - phys.lastFrame) / 1000));
+        phys.lastFrame = now;
+
+        // Lò xo tới hạn (critically damped feel) cho chuyển động lỏng êm, không rung giật
+        const kPos = phys.dragging ? 380 : 280;
+        const cPos = phys.dragging ? 34 : 30;
+        const kSize = 290;
+        const cSize = 30;
+
+        const integrate = (val, vel, target, k, c) => {
+          const acc = (target - val) * k - vel * c;
+          vel += acc * dt;
+          val += vel * dt;
+          return [val, vel];
+        };
+
+        [phys.x, phys.vx] = integrate(phys.x, phys.vx, phys.tx, kPos, cPos);
+        [phys.y, phys.vy] = integrate(phys.y, phys.vy, phys.ty, kPos, cPos);
+        [phys.w, phys.vw] = integrate(phys.w, phys.vw, phys.tw, kSize, cSize);
+        [phys.h, phys.vh] = integrate(phys.h, phys.vh, phys.th, kSize, cSize);
+        [phys.lift, phys.vlift] = integrate(phys.lift, phys.vlift, phys.tlift, 240, 26);
+        [phys.squash, phys.vsquash] = integrate(phys.squash, phys.vsquash, phys.edgeBias ? Math.abs(phys.edgeBias) : 0, 220, 24);
+
+        // Giữ gọn tuyệt đối trong lề thanh điều hướng (giảm tốc êm khi chạm biên)
+        const { minX, maxX } = getBounds(phys.w);
+        if (phys.x < minX) {
+          phys.x = minX;
+          if (phys.vx < 0) phys.vx = 0;
+        } else if (phys.x > maxX) {
+          phys.x = maxX;
+          if (phys.vx > 0) phys.vx = 0;
+        }
+
+        // Tính mục tiêu co giãn & đẩy nhẹ thông qua lò xo riêng để loại bỏ hoàn toàn rung giật
+        const smoothVel = Math.tanh(phys.vx / 950);
+        const velFactor = Math.min(0.22, Math.abs(smoothVel) * 0.22);
+
+        const tsx = Math.max(0.88, Math.min(1.24, 1 + velFactor + phys.lift * 0.045 - phys.squash * 0.1));
+        const tsy = Math.max(0.82, Math.min(1.14, 1 - velFactor * 0.52 + phys.lift * 0.055 + phys.squash * 0.08));
+        [phys.sx, phys.vsx] = integrate(phys.sx, phys.vsx, tsx, 260, 26);
+        [phys.sy, phys.vsy] = integrate(phys.sy, phys.vsy, tsy, 260, 26);
+
+        const tnx = smoothVel * 3 + phys.edgeBias * 5.5;
+        const tnsx = 1 + phys.lift * 0.012 + Math.abs(phys.edgeBias) * 0.018 + velFactor * 0.03;
+        const tnsy = 1 - phys.lift * 0.008 - Math.abs(phys.edgeBias) * 0.012 - velFactor * 0.02;
+        [phys.nx, phys.vnx] = integrate(phys.nx, phys.vnx, tnx, 200, 25);
+        [phys.nsx, phys.vnsx] = integrate(phys.nsx, phys.vnsx, tnsx, 200, 25);
+        [phys.nsy, phys.vnsy] = integrate(phys.nsy, phys.vnsy, tnsy, 200, 25);
+
+        applyVisual();
+
+        const settled =
+          !phys.dragging &&
+          Math.abs(phys.tx - phys.x) < 0.2 && Math.abs(phys.vx) < 1.5 &&
+          Math.abs(phys.ty - phys.y) < 0.2 && Math.abs(phys.vy) < 1.5 &&
+          Math.abs(phys.tw - phys.w) < 0.2 && Math.abs(phys.vw) < 1.5 &&
+          Math.abs(phys.th - phys.h) < 0.2 && Math.abs(phys.vh) < 1.5 &&
+          Math.abs(phys.tlift - phys.lift) < 0.008 && Math.abs(phys.vlift) < 0.04 &&
+          Math.abs(phys.squash) < 0.008 && Math.abs(phys.vsquash) < 0.04 &&
+          Math.abs(phys.sx - 1) < 0.003 && Math.abs(phys.vsx) < 0.02 &&
+          Math.abs(phys.sy - 1) < 0.003 && Math.abs(phys.vsy) < 0.02 &&
+          Math.abs(phys.nx) < 0.08 && Math.abs(phys.vnx) < 0.5 &&
+          Math.abs(phys.nsx - 1) < 0.002 && Math.abs(phys.nsy - 1) < 0.002;
+
+        if (settled) {
+          phys.x = phys.tx;
+          phys.y = phys.ty;
+          phys.w = phys.tw;
+          phys.h = phys.th;
+          phys.vx = phys.vy = phys.vw = phys.vh = 0;
+          phys.lift = phys.tlift;
+          phys.squash = 0;
+          phys.sx = phys.sy = 1;
+          phys.vsx = phys.vsy = 0;
+          phys.nx = phys.vnx = 0;
+          phys.nsx = phys.nsy = 1;
+          phys.vnsx = phys.vnsy = 0;
+          phys.edgeBias = 0;
+          applyVisual();
+          nav.style.transform = navId === 'mobileNav' ? 'translate3d(-50%, 0, 0)' : '';
+          phys.rafId = null;
+          return;
+        }
+
+        phys.rafId = requestAnimationFrame(step);
+      };
+
+      const startLoop = () => {
+        if (phys.rafId) return;
+        phys.lastFrame = performance.now();
+        phys.rafId = requestAnimationFrame(step);
+      };
+
+      const moveToEl = (activeEl, instant = false) => {
+        const m = measureBtn(activeEl);
+        if (!m) return false;
+        phys.tx = m.x;
+        phys.ty = m.y;
+        phys.tw = m.w;
+        phys.th = m.h;
+        phys.tlift = 0;
+        phys.edgeBias = 0;
+
+        if (instant || !phys.initialized) {
+          phys.x = m.x;
+          phys.y = m.y;
+          phys.w = m.w;
+          phys.h = m.h;
+          phys.vx = phys.vy = phys.vw = phys.vh = 0;
+          phys.lift = 0;
+          phys.squash = 0;
+          phys.sx = phys.sy = 1;
+          phys.vsx = phys.vsy = 0;
+          phys.nx = phys.vnx = 0;
+          phys.nsx = phys.nsy = 1;
+          phys.vnsx = phys.vnsy = 0;
+          phys.initialized = true;
+          applyVisual();
+          return true;
+        }
+        startLoop();
+        return true;
+      };
+
+      // Drag physics
+      let startX = 0;
+      let moved = false;
+      let activeBtn = null;
+      let grabOffsetX = 0;
+      let suppressClick = false;
+
+      const findClosestButton = (centerX) => {
+        const navRect = nav.getBoundingClientRect();
+        let best = null;
+        let bestDist = Infinity;
+        for (const btn of getButtons()) {
+          const r = btn.getBoundingClientRect();
+          const btnCenter = (r.left - navRect.left - nav.clientLeft) + r.width / 2;
+          const dist = Math.abs(centerX - btnCenter);
+          if (dist < bestDist) {
+            bestDist = dist;
+            best = btn;
+          }
+        }
+        return best;
+      };
+
+      const onPointerDown = (e) => {
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        const btn = e.target.closest(btnSelector);
+        if (!btn || !nav.contains(btn)) return;
+
+        const curBtn = nav.querySelector(`${btnSelector}[${routeAttr}="${state.route}"]`) || btn;
+        const m = measureBtn(curBtn);
+        if (!m) return;
+
+        const navRect = nav.getBoundingClientRect();
+        const pointerX = e.clientX - navRect.left - nav.clientLeft;
+
+        phys.dragging = true;
+        phys.tlift = 1;
+        phys.edgeBias = 0;
+        moved = false;
+        startX = e.clientX;
+        activeBtn = curBtn;
+        phys.tx = m.x;
+        phys.ty = m.y;
+        phys.tw = m.w;
+        phys.th = m.h;
+        grabOffsetX = btn === curBtn ? pointerX - (m.x + m.w / 2) : 0;
+
+        pill.classList.add('is-dragging');
+        startLoop();
+        try { nav.setPointerCapture(e.pointerId); } catch (_) {}
+      };
+
+      const onPointerMove = (e) => {
+        if (!phys.dragging) return;
+        if (Math.abs(e.clientX - startX) > 4) moved = true;
+        if (!moved) return;
+
+        const navRect = nav.getBoundingClientRect();
+        const pointerX = e.clientX - navRect.left - nav.clientLeft;
+        const targetCenterX = pointerX - grabOffsetX;
+
+        const closest = findClosestButton(targetCenterX);
+        if (closest && closest !== activeBtn) {
+          activeBtn = closest;
+          const cm = measureBtn(closest);
+          if (cm) {
+            phys.tw = cm.w;
+            phys.th = cm.h;
+            phys.ty = cm.y;
+          }
+        }
+
+        const { minX, maxX } = getBounds(phys.tw);
+        const rawX = targetCenterX - phys.tw / 2;
+        const clampedX = Math.min(maxX, Math.max(minX, rawX));
+        const overscroll = rawX - clampedX;
+
+        phys.tx = clampedX;
+        if (Math.abs(overscroll) > 1) {
+          phys.edgeBias = Math.sign(overscroll) * Math.min(1, Math.abs(overscroll) / 28);
+        } else {
+          phys.edgeBias = 0;
+        }
+        startLoop();
+      };
+
+      const endDrag = (e) => {
+        if (!phys.dragging) return;
+        phys.dragging = false;
+        phys.tlift = 0;
+        phys.edgeBias = 0;
+        pill.classList.remove('is-dragging');
+        try { nav.releasePointerCapture(e.pointerId); } catch (_) {}
+
+        if (moved && activeBtn) {
+          suppressClick = true;
+          setTimeout(() => { suppressClick = false; }, 120);
+          const nextRoute = activeBtn.getAttribute(routeAttr);
+          if (nextRoute && nextRoute !== state.route) {
+            navigate(nextRoute);
+          } else {
+            moveToEl(activeBtn, false);
+          }
+        } else {
+          updateLiquidIndicators(false);
+        }
+      };
+
+      nav.addEventListener('pointerdown', onPointerDown);
+      nav.addEventListener('pointermove', onPointerMove);
+      nav.addEventListener('pointerup', endDrag);
+      nav.addEventListener('pointercancel', endDrag);
+      nav.addEventListener('click', (e) => {
+        if (suppressClick) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      }, true);
+
+      return { moveToEl, phys };
+    }
+
+    function updateLiquidIndicators(instant) {
+      const dActive = document.querySelector(`.nav-pill[data-nav="${state.route}"]`);
+      const mActive = document.querySelector(`.mnav-btn[data-mnav="${state.route}"]`);
+      if (dActive && liquidControllers.desktop) {
+        const forceInstant = instant !== undefined ? instant : !liquidControllers.desktop.phys.initialized;
+        liquidControllers.desktop.moveToEl(dActive, forceInstant);
+      }
+      if (mActive && liquidControllers.mobile) {
+        const forceInstant = instant !== undefined ? instant : !liquidControllers.mobile.phys.initialized;
+        liquidControllers.mobile.moveToEl(mActive, forceInstant);
+      }
+    }
+
+    function updateNavHighlights() {
+      // Desktop pills
+      document.querySelectorAll('.nav-pill').forEach(btn => {
+        const active = btn.dataset.nav === state.route;
+        btn.style.color = active ? 'var(--on-primary)' : 'var(--ink)';
+      });
+      // Mobile bottom bar
+      document.querySelectorAll('.mnav-btn').forEach(btn => {
+        const active = btn.dataset.mnav === state.route;
+        btn.style.color = active ? 'var(--primary)' : 'var(--ink-muted)';
+      });
+      requestAnimationFrame(() => updateLiquidIndicators());
+    }
+
+    function initLiquidDrag(navId, indicatorId, btnSelector, routeAttr) {
+      const ctrl = createLiquidController(navId, indicatorId, btnSelector, routeAttr);
+      if (navId === 'desktopNav') liquidControllers.desktop = ctrl;
+      if (navId === 'mobileNav') liquidControllers.mobile = ctrl;
+    }
+
+    let toastTimer = null;
+    function showToast(msg, icon = 'info') {
+      const toast = document.getElementById('toast');
+      const inner = document.getElementById('toastInner');
+      inner.innerHTML = `<span class="material-symbols-rounded text-[18px]">${icon}</span><span>${msg}</span>`;
+      toast.style.opacity = '1';
+      toast.style.transform = 'translate(-50%, 6px)';
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translate(-50%, 0)';
+      }, 2200);
+    }
+
+    function openConfirm(title, message, onConfirm) {
+      document.getElementById('confirmTitle').textContent = title;
+      document.getElementById('confirmMessage').textContent = message;
+      state.pendingConfirm = onConfirm;
+      const modal = document.getElementById('confirmModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.getElementById('confirmOkBtn').onclick = () => {
+        const fn = state.pendingConfirm;
+        closeConfirm();
+        if (fn) fn();
+      };
+    }
+
+    function closeConfirm() {
+      const modal = document.getElementById('confirmModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      state.pendingConfirm = null;
+    }
+
+    /* =====================================================================
+       PROGRESS CALCULATIONS
+    ===================================================================== */
+    function getSectionStats(secId) {
+      const sec = SECTIONS[secId];
+      const total = sec.questions.length;
+      const ans = state.answers[secId] || {};
+      let answered = 0;
+      let correct = 0;
+      let wrong = 0;
+      sec.questions.forEach((item, idx) => {
+        if (ans[idx] !== undefined) {
+          answered++;
+          if (ans[idx] === item.answer) correct++;
+          else wrong++;
+        }
+      });
+      const pct = total ? Math.round((answered / total) * 100) : 0;
+      const acc = answered ? Math.round((correct / answered) * 100) : 0;
+      return { total, answered, correct, wrong, pct, acc };
+    }
+
+    function getTotalStats() {
+      const ids = ['phys', 'chem', 'bio'];
+      let total = 0, answered = 0, correct = 0, wrong = 0;
+      ids.forEach(id => {
+        const s = getSectionStats(id);
+        total += s.total;
+        answered += s.answered;
+        correct += s.correct;
+        wrong += s.wrong;
+      });
+      return {
+        total,
+        answered,
+        correct,
+        wrong,
+        pct: total ? Math.round((answered / total) * 100) : 0,
+        acc: answered ? Math.round((correct / answered) * 100) : 0
+      };
+    }
+
+    /* =====================================================================
+       NAVIGATION & RENDERING
+    ===================================================================== */
+    function navigate(route, explicitDir) {
+      const oldIdx = NAV_ORDER.indexOf(state.route);
+      const newIdx = NAV_ORDER.indexOf(route);
+      if (explicitDir !== undefined) {
+        state.slideDir = explicitDir;
+      } else if (oldIdx !== -1 && newIdx !== -1 && oldIdx !== newIdx) {
+        state.slideDir = newIdx > oldIdx ? 1 : -1;
+      } else {
+        state.slideDir = 0;
+      }
+      state.route = route;
+      state.filterWrongOnly = false;
+      saveState();
+      render(true);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setQuizViewMode(mode) {
+      if (state.quizViewMode === mode) return;
+      state.quizViewMode = mode;
+      try { localStorage.setItem(VIEW_MODE_KEY, mode); } catch (e) {}
+      state.slideDir = 0;
+      render();
+      showToast(mode === 'list' ? 'Đang hiện toàn bộ danh sách câu hỏi' : 'Đang chuyển về chế độ từng câu', mode === 'list' ? 'format_list_bulleted' : 'view_carousel');
+    }
+
+    function render(animateTab = false) {
+      updateNavHighlights();
+      const app = document.getElementById('app');
+      if (animateTab && state.slideDir !== 0) {
+        app.classList.remove('tab-slide-from-right', 'tab-slide-from-left');
+        void app.offsetWidth;
+        app.classList.add(state.slideDir > 0 ? 'tab-slide-from-right' : 'tab-slide-from-left');
+      } else if (!animateTab) {
+        app.classList.remove('tab-slide-from-right', 'tab-slide-from-left');
+      }
+
+      if (state.route === 'home') {
+        app.innerHTML = renderHome();
+      } else if (state.route === 'essay') {
+        app.innerHTML = renderEssay();
+      } else {
+        app.innerHTML = renderQuiz(state.route);
+      }
+      requestAnimationFrame(() => updateCustomScrollbar(false));
+    }
+
+    /* ----------------------- HOME DASHBOARD ----------------------- */
+    function renderHome() {
+      const total = getTotalStats();
+      const radius = 50;
+      const circumference = 2 * Math.PI * radius;
+      const dashOffset = circumference * (1 - total.pct / 100);
+
+      const sectionCards = ['phys', 'chem', 'bio'].map(id => {
+        const sec = SECTIONS[id];
+        const st = getSectionStats(id);
+        const remaining = st.total - st.answered;
+        return `
+          <div class="m3-card p-6 flex flex-col justify-between gap-5 cursor-pointer group hover:-translate-y-1"
+               onclick="navigate('${id}')">
+            <div>
+              <div class="flex items-start justify-between gap-3 mb-4">
+                <div class="w-14 h-14 rounded-[22px] group-hover:rounded-full transition-all duration-300 flex items-center justify-center shrink-0"
+                     style="background: var(${sec.bgVar}); color: var(${sec.colorVar});">
+                  <span class="material-symbols-rounded text-[30px]">${sec.icon}</span>
+                </div>
+                <span class="px-3 py-1 rounded-full text-xs font-bold"
+                      style="background: var(${sec.bgVar}); color: var(${sec.colorVar});">
+                  ${st.answered}/${st.total} câu
+                </span>
+              </div>
+              <h3 class="text-xl font-extrabold tracking-tight mb-1">Phần ${sec.name}</h3>
+              <p class="text-sm leading-relaxed" style="color: var(--ink-muted);">${sec.subtitle}</p>
+            </div>
+
+            <div class="space-y-3">
+              <div>
+                <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
+                  <span style="color: var(--ink-muted);">Tiến trình</span>
+                  <span style="color: var(${sec.colorVar});">${st.pct}%</span>
+                </div>
+                <div class="progress-track h-3">
+                  <div class="progress-fill h-full" style="width: ${st.pct}%; background: var(${sec.colorVar});"></div>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between pt-1">
+                <div class="flex items-center gap-3 text-xs font-bold">
+                  <span class="flex items-center gap-1" style="color: var(--ok);">
+                    <span class="material-symbols-rounded text-[16px]">check_circle</span> ${st.correct}
+                  </span>
+                  <span class="flex items-center gap-1" style="color: var(--bad);">
+                    <span class="material-symbols-rounded text-[16px]">cancel</span> ${st.wrong}
+                  </span>
+                </div>
+                <span class="m3-btn px-4 py-2 text-xs font-bold flex items-center gap-1"
+                      style="background: var(${sec.bgVar}); color: var(${sec.colorVar});">
+                  ${st.answered === 0 ? 'Bắt đầu' : remaining === 0 ? 'Xem lại' : 'Làm tiếp'}
+                  <span class="material-symbols-rounded text-[16px]">arrow_forward</span>
+                </span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <div class="space-y-6 animate-in">
+          <!-- Warm Hero Summary Card -->
+          <section class="m3-card p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 relative overflow-hidden">
+            <div class="absolute -right-12 -top-12 w-52 h-52 rounded-full opacity-35 blur-2xl pointer-events-none"
+                 style="background: var(--primary-container);"></div>
+            <div class="max-w-xl relative z-10">
+              <div class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold mb-4"
+                   style="background: var(--primary-container); color: var(--primary);">
+                <span class="material-symbols-rounded text-[16px]">auto_awesome</span>
+                Bấm chọn đáp án • Biết đúng/sai ngay lập tức
+              </div>
+              <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight mb-2">
+                Chào bạn, cùng ôn tập<br class="hidden sm:inline" /> KHTN 9 thật nhẹ nhàng nhé!
+              </h2>
+              <p class="text-sm sm:text-base leading-relaxed mb-5" style="color: var(--ink-muted);">
+                Đầy đủ <strong>40 câu trắc nghiệm</strong> từ đề cương <strong>Lý – Hóa – Sinh</strong> kèm giải thích ngắn gọn và phần gợi ý tự luận. Tiến trình được tự động lưu trên máy của bạn.
+              </p>
+              <div class="flex flex-wrap items-center gap-3">
+                <button onclick="navigate('phys')" class="m3-btn px-6 py-3 text-sm font-bold flex items-center gap-2 shadow-sm"
+                        style="background: var(--primary); color: var(--on-primary);">
+                  <span class="material-symbols-rounded text-[20px]">play_arrow</span> Bắt đầu ôn ngay
+                </button>
+                <button onclick="navigate('essay')" class="m3-btn px-5 py-3 text-sm font-bold flex items-center gap-2 border border-[color:var(--border)]"
+                        style="background: var(--surface); color: var(--ink);">
+                  <span class="material-symbols-rounded text-[20px]">menu_book</span> Xem gợi ý tự luận
+                </button>
+                ${total.answered > 0 ? `
+                <button onclick="confirmResetAll()" class="m3-btn px-4 py-3 text-sm font-semibold flex items-center gap-1.5"
+                        style="color: var(--bad);">
+                  <span class="material-symbols-rounded text-[18px]">restart_alt</span> Làm lại từ đầu
+                </button>` : ''}
+              </div>
+            </div>
+
+            <!-- Expressive Circular Progress Ring -->
+            <div class="relative z-10 flex items-center gap-5 sm:flex-col sm:gap-2 p-4 sm:p-5 rounded-[26px] shrink-0 w-full sm:w-auto justify-center"
+                 style="background: var(--surface);">
+              <div class="relative w-28 h-28 flex items-center justify-center">
+                <svg class="w-full h-full -rotate-90" viewBox="0 0 120 120">
+                  <circle cx="60" cy="60" r="${radius}" fill="none" stroke="var(--surface-tint)" stroke-width="11"></circle>
+                  <circle cx="60" cy="60" r="${radius}" fill="none" stroke="var(--primary)" stroke-width="11"
+                          stroke-linecap="round"
+                          stroke-dasharray="${circumference}"
+                          stroke-dashoffset="${dashOffset}"
+                          style="transition: stroke-dashoffset 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);"></circle>
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                  <span class="text-2xl font-extrabold">${total.pct}%</span>
+                  <span class="text-[11px] font-semibold" style="color: var(--ink-muted);">hoàn thành</span>
+                </div>
+              </div>
+              <div class="text-left sm:text-center space-y-1">
+                <div class="text-sm font-extrabold">${total.answered}/${total.total} câu đã làm</div>
+                <div class="flex items-center sm:justify-center gap-3 text-xs font-bold">
+                  <span style="color: var(--ok);">✓ ${total.correct} đúng</span>
+                  <span style="color: var(--bad);">✕ ${total.wrong} sai</span>
+                </div>
+                ${total.answered > 0 ? `<div class="text-xs font-medium" style="color: var(--ink-muted);">Độ chính xác: <strong>${total.acc}%</strong></div>` : ''}
+              </div>
+            </div>
+          </section>
+
+          <!-- Subject Progress Cards -->
+          <section class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            ${sectionCards}
+          </section>
+
+          <!-- Quick Study Tip Banner -->
+          <section class="m3-card-tonal p-5 flex items-start gap-4">
+            <div class="w-11 h-11 rounded-2xl flex items-center justify-center shrink-0"
+                 style="background: var(--bio-bg); color: var(--bio);">
+              <span class="material-symbols-rounded text-[24px]">tips_and_updates</span>
+            </div>
+            <div class="text-sm leading-relaxed">
+              <div class="font-extrabold mb-0.5">Mẹo nhỏ khi ôn đề từ ảnh</div>
+              <p style="color: var(--ink-muted);">
+                Ở phần <strong>Sinh Học</strong>, câu 4 và câu 5 trên tờ đề gốc có khoanh bút chì bị nhầm — trong web này mình đã cập nhật đáp án chuẩn (Câu 4: <strong>D</strong> - 3 nucleotide liên tiếp; Câu 5: <strong>A</strong> - đọc trên mRNA khi dịch mã) kèm giải thích rõ ràng để bạn yên tâm ôn nhé!
+              </p>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    /* ----------------------- QUIZ VIEW ----------------------- */
+    function renderQuiz(secId) {
+      const sec = SECTIONS[secId];
+      const st = getSectionStats(secId);
+      const ans = state.answers[secId] || {};
+      const total = sec.questions.length;
+      const isListMode = state.quizViewMode === 'list';
+
+      let idx = state.currentIndex[secId] || 0;
+      if (idx < 0) idx = 0;
+      if (idx >= total) idx = total - 1;
+      state.currentIndex[secId] = idx;
+
+      const letters = ['A', 'B', 'C', 'D'];
+
+      // Helper to build a question card (used in both Single and List modes)
+      const buildQuestionCard = (qObj, qIdx, showNavButtons) => {
+        const chosen = ans[qIdx];
+        const hasAnswered = chosen !== undefined;
+        const isCorrect = hasAnswered && chosen === qObj.answer;
+
+        const optionsHtml = qObj.options.map((optText, oIdx) => {
+          let extraClass = '';
+          let badgeStyle = `background: var(--surface-tint); color: var(--ink);`;
+          let rightIcon = '';
+
+          if (hasAnswered) {
+            if (oIdx === qObj.answer) {
+              extraClass = 'option-correct';
+              badgeStyle = 'background: var(--ok); color: #fff;';
+              rightIcon = `<span class="material-symbols-rounded text-[24px] shrink-0" style="color: var(--ok);">check_circle</span>`;
+            } else if (oIdx === chosen && oIdx !== qObj.answer) {
+              extraClass = 'option-wrong';
+              badgeStyle = 'background: var(--bad); color: #fff;';
+              rightIcon = `<span class="material-symbols-rounded text-[24px] shrink-0" style="color: var(--bad);">cancel</span>`;
+            } else {
+              extraClass = 'option-dim';
+            }
+          }
+
+          return `
+            <button ${hasAnswered ? 'disabled' : `onclick="selectAnswer('${secId}', ${qIdx}, ${oIdx})"`}
+                    class="option-btn ${extraClass} w-full p-4 sm:p-4.5 text-left flex items-center gap-3.5 cursor-pointer disabled:cursor-default">
+              <span class="w-9 h-9 rounded-full flex items-center justify-center text-sm font-extrabold shrink-0 transition-colors"
+                    style="${badgeStyle}">
+                ${letters[oIdx]}
+              </span>
+              <span class="flex-1 text-sm sm:text-[15.5px] font-medium leading-snug">${optText}</span>
+              ${rightIcon}
+            </button>
+          `;
+        }).join('');
+
+        const feedbackHtml = hasAnswered ? `
+          <div class="mt-5 p-4 sm:p-5 rounded-[22px] border animate-in flex items-start gap-3.5"
+               style="background: ${isCorrect ? 'var(--ok-bg)' : 'var(--bad-bg)'}; border-color: ${isCorrect ? 'var(--ok)' : 'var(--bad)'};">
+            <div class="w-10 h-10 rounded-full flex items-center justify-center shrink-0"
+                 style="background: ${isCorrect ? 'var(--ok)' : 'var(--bad)'}; color: #fff;">
+              <span class="material-symbols-rounded text-[22px]">${isCorrect ? 'sentiment_very_satisfied' : 'lightbulb'}</span>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="font-extrabold text-sm sm:text-base mb-1" style="color: ${isCorrect ? 'var(--ok)' : 'var(--bad)'};">
+                ${isCorrect ? 'Chính xác! Làm tốt lắm 🎉' : `Chưa đúng rồi • Đáp án đúng là ${letters[qObj.answer]}`}
+              </div>
+              <p class="text-sm leading-relaxed" style="color: var(--ink);">${qObj.explain}</p>
+            </div>
+          </div>
+        ` : '';
+
+        const navBtnsHtml = showNavButtons ? `
+          <div class="flex items-center justify-between gap-3 mt-7 pt-5 border-t border-[color:var(--border)]">
+            <button onclick="jumpQuestion('${secId}', ${qIdx - 1})"
+                    ${qIdx === 0 ? 'disabled' : ''}
+                    class="m3-btn px-5 py-3 text-sm font-bold flex items-center gap-1.5 disabled:opacity-40 disabled:pointer-events-none"
+                    style="background: var(--surface); color: var(--ink);">
+              <span class="material-symbols-rounded text-[20px]">chevron_left</span> Câu trước
+            </button>
+
+            ${qIdx < total - 1 ? `
+            <button onclick="jumpQuestion('${secId}', ${qIdx + 1})"
+                    class="m3-btn px-6 py-3 text-sm font-bold flex items-center gap-1.5 shadow-sm"
+                    style="background: var(${sec.colorVar}); color: #fff;">
+              Câu tiếp <span class="material-symbols-rounded text-[20px]">chevron_right</span>
+            </button>` : `
+            <button onclick="finishOrNextSection('${secId}')"
+                    class="m3-btn px-6 py-3 text-sm font-bold flex items-center gap-1.5 shadow-sm"
+                    style="background: var(--ok); color: #fff;">
+              Hoàn thành <span class="material-symbols-rounded text-[20px]">task_alt</span>
+            </button>`}
+          </div>
+        ` : '';
+
+        return `
+          <div id="q-card-${qIdx}" class="m3-card p-5 sm:p-7 scroll-mt-28">
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-3.5 py-1.5 rounded-full text-xs font-extrabold"
+                    style="background: var(${sec.bgVar}); color: var(${sec.colorVar});">
+                Câu ${qIdx + 1} / ${total}
+              </span>
+              ${hasAnswered ? `
+              <button onclick="redoSingle('${secId}', ${qIdx})" class="m3-btn px-3 py-1 text-xs font-semibold flex items-center gap-1"
+                      style="background: var(--surface); color: var(--ink-muted);">
+                <span class="material-symbols-rounded text-[15px]">refresh</span> Chọn lại
+              </button>` : `
+              <span class="text-xs font-medium" style="color: var(--ink-muted);">Chọn 1 đáp án đúng nhất</span>`}
+            </div>
+
+            <h3 class="text-lg sm:text-xl font-bold leading-snug mb-6">${qObj.q}</h3>
+
+            <div class="space-y-3">
+              ${optionsHtml}
+            </div>
+
+            ${feedbackHtml}
+            ${navBtnsHtml}
+          </div>
+        `;
+      };
+
+      // Jump Grid Numbers
+      const gridButtons = sec.questions.map((item, i) => {
+        const a = ans[i];
+        let style = 'background: var(--surface); color: var(--ink-muted); border-color: transparent;';
+        if (a !== undefined) {
+          if (a === item.answer) {
+            style = 'background: var(--ok-bg); color: var(--ok); border-color: transparent;';
+          } else {
+            style = 'background: var(--bad-bg); color: var(--bad); border-color: transparent;';
+          }
+        }
+        if (!isListMode && i === idx) {
+          style += ' outline: 2.5px solid var(' + sec.colorVar + '); outline-offset: 2px; font-weight: 800;';
+        }
+        return `
+          <button onclick="jumpQuestion('${secId}', ${i})"
+                  class="m3-btn w-10 h-10 text-xs font-bold border flex items-center justify-center shrink-0"
+                  style="${style}">
+            ${i + 1}
+          </button>
+        `;
+      }).join('');
+
+      const mainContentHtml = isListMode
+        ? `
+          <div class="space-y-5">
+            ${sec.questions.map((qItem, i) => buildQuestionCard(qItem, i, false)).join('')}
+            <div class="m3-card-tonal p-5 flex flex-wrap items-center justify-between gap-3">
+              <div class="text-sm font-bold" style="color: var(--ink);">
+                Đã hoàn thành <span style="color: var(${sec.colorVar});">${st.answered}/${st.total}</span> câu • Đúng <span style="color: var(--ok);">${st.correct}</span>
+              </div>
+              <button onclick="finishOrNextSection('${secId}')"
+                      class="m3-btn px-6 py-3 text-sm font-bold flex items-center gap-1.5 shadow-sm"
+                      style="background: var(--ok); color: #fff;">
+                Hoàn thành phần này <span class="material-symbols-rounded text-[20px]">task_alt</span>
+              </button>
+            </div>
+          </div>
+        `
+        : buildQuestionCard(sec.questions[idx], idx, true);
+
+      return `
+        <div class="space-y-5">
+          <!-- Section Top Progress Bar -->
+          <div class="m3-card p-4 sm:p-5 flex flex-col gap-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <button onclick="navigate('home')" class="m3-btn w-10 h-10 flex items-center justify-center"
+                        style="background: var(--surface); color: var(--ink);">
+                  <span class="material-symbols-rounded text-[22px]">arrow_back</span>
+                </button>
+                <div class="w-10 h-10 rounded-2xl flex items-center justify-center"
+                     style="background: var(${sec.bgVar}); color: var(${sec.colorVar});">
+                  <span class="material-symbols-rounded text-[22px]">${sec.icon}</span>
+                </div>
+                <div>
+                  <h2 class="font-extrabold text-base sm:text-lg leading-tight">Phần ${sec.name}</h2>
+                  <p class="text-xs font-medium" style="color: var(--ink-muted);">
+                    Đã làm ${st.answered}/${st.total} • Đúng <span style="color: var(--ok); font-weight:700;">${st.correct}</span> • Sai <span style="color: var(--bad); font-weight:700;">${st.wrong}</span>
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2">
+                <!-- View Mode Toggle: Single vs Full List -->
+                <div class="inline-flex items-center p-1 rounded-full border border-[color:var(--border)]" style="background: var(--surface);">
+                  <button onclick="setQuizViewMode('single')"
+                          class="m3-btn px-3 py-1.5 text-xs font-bold flex items-center gap-1"
+                          style="${!isListMode ? `background: var(${sec.colorVar}); color: #fff;` : 'color: var(--ink-muted);'}">
+                    <span class="material-symbols-rounded text-[16px]">view_carousel</span> Từng câu
+                  </button>
+                  <button onclick="setQuizViewMode('list')"
+                          class="m3-btn px-3 py-1.5 text-xs font-bold flex items-center gap-1"
+                          style="${isListMode ? `background: var(${sec.colorVar}); color: #fff;` : 'color: var(--ink-muted);'}">
+                    <span class="material-symbols-rounded text-[16px]">format_list_bulleted</span> Danh sách
+                  </button>
+                </div>
+
+                ${st.wrong > 0 ? `
+                <button onclick="jumpNextWrong('${secId}')" class="m3-btn px-3.5 py-2 text-xs font-bold flex items-center gap-1"
+                        style="background: var(--bad-bg); color: var(--bad);">
+                  <span class="material-symbols-rounded text-[16px]">replay</span> Câu sai (${st.wrong})
+                </button>` : ''}
+                <button onclick="confirmResetSection('${secId}')" class="m3-btn px-3.5 py-2 text-xs font-bold flex items-center gap-1"
+                        style="background: var(--surface); color: var(--ink-muted);">
+                  <span class="material-symbols-rounded text-[16px]">restart_alt</span> Làm lại
+                </button>
+              </div>
+            </div>
+
+            <div class="progress-track h-2.5">
+              <div class="progress-fill h-full" style="width: ${st.pct}%; background: var(${sec.colorVar});"></div>
+            </div>
+          </div>
+
+          <!-- Responsive Grid: Question(s) + Jump Map -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+            <div class="lg:col-span-8">
+              ${mainContentHtml}
+            </div>
+
+            <!-- Question Map / Quick Jump Card -->
+            <aside class="lg:col-span-4 m3-card p-5 lg:sticky lg:top-24">
+              <div class="flex items-center justify-between mb-3.5">
+                <h4 class="font-extrabold text-sm">Danh sách câu hỏi</h4>
+                <span class="text-xs font-bold" style="color: var(${sec.colorVar});">${st.pct}% xong</span>
+              </div>
+              <div class="flex flex-wrap gap-2 mb-4">
+                ${gridButtons}
+              </div>
+              <div class="pt-3 border-t border-[color:var(--border)] flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-semibold" style="color: var(--ink-muted);">
+                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full" style="background: var(--ok);"></span> Đúng (${st.correct})</span>
+                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full" style="background: var(--bad);"></span> Sai (${st.wrong})</span>
+                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full" style="background: var(--surface-tint);"></span> Chưa làm (${total - st.answered})</span>
+              </div>
+            </aside>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ----------------------- ESSAY REFERENCE VIEW ----------------------- */
+    function renderEssay() {
+      const cards = ESSAYS.map((e, i) => `
+        <details class="m3-card p-5 group" ${i < 2 ? 'open' : ''}>
+          <summary class="flex items-start justify-between gap-3 cursor-pointer list-none">
+            <div class="space-y-1.5">
+              <span class="inline-flex px-3 py-1 rounded-full text-[11px] font-extrabold"
+                    style="background: var(${e.bgVar}); color: var(${e.colorVar});">
+                ${e.subject}
+              </span>
+              <h3 class="font-bold text-base leading-snug">${e.title}</h3>
+            </div>
+            <span class="material-symbols-rounded text-[24px] shrink-0 transition-transform duration-300 group-open:rotate-180"
+                  style="color: var(--ink-muted);">expand_more</span>
+          </summary>
+          <div class="mt-4 pt-4 border-t border-[color:var(--border)] text-sm leading-relaxed whitespace-pre-line rounded-2xl p-4"
+               style="background: var(--surface); color: var(--ink);">
+            ${e.answer}
+          </div>
+        </details>
+      `).join('');
+
+      return `
+        <div class="space-y-5 animate-in">
+          <div class="m3-card p-6 flex items-center gap-4">
+            <div class="w-14 h-14 rounded-[22px] flex items-center justify-center shrink-0"
+                 style="background: var(--essay-bg); color: var(--essay);">
+              <span class="material-symbols-rounded text-[30px]">menu_book</span>
+            </div>
+            <div>
+              <h2 class="text-xl sm:text-2xl font-extrabold">Gợi Ý Phần Tự Luận</h2>
+              <p class="text-sm" style="color: var(--ink-muted);">Tóm tắt lời giải nhanh cho các bài tự luận Vật Lý, Hóa Học và Sinh Học trong đề cương.</p>
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            ${cards}
+          </div>
+        </div>
+      `;
+    }
+
+    /* =====================================================================
+       QUIZ INTERACTION HANDLERS
+    ===================================================================== */
+    function selectAnswer(secId, qIdx, optIdx) {
+      if (!state.answers[secId]) state.answers[secId] = {};
+      if (state.answers[secId][qIdx] !== undefined) return;
+      state.answers[secId][qIdx] = optIdx;
+      state.currentIndex[secId] = qIdx;
+      saveState();
+
+      const qObj = SECTIONS[secId].questions[qIdx];
+      playChime(optIdx === qObj.answer);
+      render(false);
+
+      if (state.quizViewMode === 'list') {
+        requestAnimationFrame(() => {
+          const card = document.getElementById(`q-card-${qIdx}`);
+          if (card) card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+      }
+    }
+
+    function redoSingle(secId, qIdx) {
+      if (state.answers[secId]) {
+        delete state.answers[secId][qIdx];
+        saveState();
+        render(false);
+      }
+    }
+
+    function jumpQuestion(secId, targetIdx) {
+      const total = SECTIONS[secId].questions.length;
+      if (targetIdx < 0 || targetIdx >= total) return;
+      state.currentIndex[secId] = targetIdx;
+      saveState();
+
+      if (state.quizViewMode === 'list') {
+        const card = document.getElementById(`q-card-${targetIdx}`);
+        if (card) {
+          card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          return;
+        }
+      }
+      render(false);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function jumpNextWrong(secId) {
+      const sec = SECTIONS[secId];
+      const ans = state.answers[secId] || {};
+      const total = sec.questions.length;
+      const cur = state.currentIndex[secId] || 0;
+      for (let offset = 1; offset <= total; offset++) {
+        const i = (cur + offset) % total;
+        if (ans[i] !== undefined && ans[i] !== sec.questions[i].answer) {
+          jumpQuestion(secId, i);
+          return;
+        }
+      }
+    }
+
+    function finishOrNextSection(secId) {
+      const order = ['phys', 'chem', 'bio'];
+      const st = getSectionStats(secId);
+      const nextId = order[order.indexOf(secId) + 1];
+      if (nextId) {
+        showToast(`Xong ${SECTIONS[secId].name} (${st.correct}/${st.total} đúng)! Sang ${SECTIONS[nextId].name}`, 'celebration');
+        navigate(nextId);
+      } else {
+        showToast(`Tuyệt vời! Bạn đã đúng ${st.correct}/${st.total} câu phần ${SECTIONS[secId].name}`, 'task_alt');
+        navigate('home');
+      }
+    }
+
+    function confirmResetSection(secId) {
+      openConfirm(
+        `Làm lại phần ${SECTIONS[secId].name}?`,
+        'Toàn bộ câu trả lời đã chọn ở phần này sẽ được xóa để bạn luyện lại từ đầu.',
+        () => {
+          state.answers[secId] = {};
+          state.currentIndex[secId] = 0;
+          saveState();
+          render(false);
+          showToast(`Đã làm mới phần ${SECTIONS[secId].name}`, 'restart_alt');
+        }
+      );
+    }
+
+    function confirmResetAll() {
+      openConfirm(
+        'Làm lại toàn bộ?',
+        'Tất cả câu trả lời ở cả 3 phần Vật Lý, Hóa Học và Sinh Học sẽ được xóa sạch.',
+        () => {
+          state.answers = { phys: {}, chem: {}, bio: {} };
+          state.currentIndex = { phys: 0, chem: 0, bio: 0 };
+          saveState();
+          render(false);
+          showToast('Đã đặt lại toàn bộ tiến trình', 'restart_alt');
+        }
+      );
+    }
+
+    /* =====================================================================
+       CUSTOM MATERIAL 3 EXPRESSIVE SCROLLBAR
+    ===================================================================== */
+    let scrollHideTimer = null;
+    let scrollRaf = null;
+    let scrollDragging = false;
+    let scrollDragStartY = 0;
+    let scrollDragStartTop = 0;
+    let lastScrollY = 0;
+    let lastScrollTime = performance.now();
+    let scrollStretch = 1;
+    let scrollStretchTimer = null;
+
+    function updateCustomScrollbar(show = true) {
+      const track = document.getElementById('customScrollTrack');
+      const thumb = document.getElementById('customScrollThumb');
+      if (!track || !thumb) return;
+
+      const docHeight = document.documentElement.scrollHeight;
+      const winHeight = window.innerHeight;
+      const maxScroll = docHeight - winHeight;
+
+      if (maxScroll <= 16) {
+        track.classList.remove('is-visible');
+        return;
+      }
+
+      const now = performance.now();
+      const dt = Math.max(8, now - lastScrollTime);
+      const velocity = Math.abs(window.scrollY - lastScrollY) / dt;
+      lastScrollY = window.scrollY;
+      lastScrollTime = now;
+
+      // Hiệu ứng kéo dãn dọc / thót ngang đàn hồi khi cuộn hoặc kéo nhanh
+      const targetStretch = show ? Math.min(1.32, 1 + velocity * (scrollDragging ? 0.22 : 0.14)) : 1;
+      scrollStretch = scrollStretch + (targetStretch - scrollStretch) * (scrollDragging ? 0.45 : 0.35);
+      const squashX = Math.max(0.74, 1 / Math.sqrt(scrollStretch));
+
+      const trackHeight = track.clientHeight;
+      const thumbHeight = Math.max(44, Math.min(trackHeight * 0.6, (winHeight / docHeight) * trackHeight));
+      const maxThumbTop = Math.max(0, trackHeight - thumbHeight);
+      const scrollRatio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+      const thumbTop = scrollRatio * maxThumbTop;
+
+      thumb.classList.remove('is-settling');
+      thumb.style.height = `${thumbHeight.toFixed(1)}px`;
+      thumb.style.transform = `translate3d(0, ${thumbTop.toFixed(1)}px, 0) scale(${squashX.toFixed(3)}, ${scrollStretch.toFixed(3)})`;
+
+      if (show) {
+        track.classList.add('is-visible');
+        clearTimeout(scrollStretchTimer);
+        scrollStretchTimer = setTimeout(() => {
+          scrollStretch = 1;
+          thumb.classList.add('is-settling');
+          thumb.style.transform = `translate3d(0, ${thumbTop.toFixed(1)}px, 0) scale(1, 1)`;
+        }, 70);
+        clearTimeout(scrollHideTimer);
+        if (!scrollDragging) {
+          scrollHideTimer = setTimeout(() => {
+            if (!scrollDragging && !track.matches(':hover')) {
+              track.classList.remove('is-visible');
+            }
+          }, 1100);
+        }
+      }
+    }
+
+    function initCustomScrollbar() {
+      const track = document.getElementById('customScrollTrack');
+      const thumb = document.getElementById('customScrollThumb');
+      if (!track || !thumb) return;
+
+      window.addEventListener('scroll', () => {
+        if (scrollRaf) return;
+        scrollRaf = requestAnimationFrame(() => {
+          updateCustomScrollbar(true);
+          scrollRaf = null;
+        });
+      }, { passive: true });
+
+      window.addEventListener('resize', () => updateCustomScrollbar(false));
+
+      track.addEventListener('pointerdown', (e) => {
+        const docHeight = document.documentElement.scrollHeight;
+        const winHeight = window.innerHeight;
+        const maxScroll = docHeight - winHeight;
+        if (maxScroll <= 16) return;
+
+        const trackRect = track.getBoundingClientRect();
+        const thumbHeight = thumb.getBoundingClientRect().height;
+        const maxThumbTop = Math.max(1, track.clientHeight - thumbHeight);
+
+        if (e.target === thumb) {
+          scrollDragging = true;
+          scrollDragStartY = e.clientY;
+          scrollDragStartTop = (window.scrollY / maxScroll) * maxThumbTop;
+          track.classList.add('is-dragging', 'is-visible');
+          try { track.setPointerCapture(e.pointerId); } catch (_) {}
+        } else {
+          // Click directly on track to smoothly jump to that spot
+          const clickY = e.clientY - trackRect.top - thumbHeight / 2;
+          const ratio = Math.min(1, Math.max(0, clickY / maxThumbTop));
+          window.scrollTo({ top: ratio * maxScroll, behavior: 'smooth' });
+        }
+      });
+
+      track.addEventListener('pointermove', (e) => {
+        if (!scrollDragging) return;
+        const docHeight = document.documentElement.scrollHeight;
+        const winHeight = window.innerHeight;
+        const maxScroll = docHeight - winHeight;
+        const thumbHeight = thumb.getBoundingClientRect().height;
+        const maxThumbTop = Math.max(1, track.clientHeight - thumbHeight);
+
+        const deltaY = e.clientY - scrollDragStartY;
+        const nextTop = Math.min(maxThumbTop, Math.max(0, scrollDragStartTop + deltaY));
+        window.scrollTo({ top: (nextTop / maxThumbTop) * maxScroll, behavior: 'auto' });
+      });
+
+      const stopScrollDrag = (e) => {
+        if (!scrollDragging) return;
+        scrollDragging = false;
+        track.classList.remove('is-dragging');
+        try { track.releasePointerCapture(e.pointerId); } catch (_) {}
+        const docHeight = document.documentElement.scrollHeight;
+        const winHeight = window.innerHeight;
+        const maxScroll = Math.max(1, docHeight - winHeight);
+        const thumbHeight = thumb.getBoundingClientRect().height;
+        const maxThumbTop = Math.max(0, track.clientHeight - thumbHeight);
+        const thumbTop = Math.min(1, Math.max(0, window.scrollY / maxScroll)) * maxThumbTop;
+        scrollStretch = 1;
+        thumb.classList.add('is-settling');
+        thumb.style.transform = `translate3d(0, ${thumbTop.toFixed(1)}px, 0) scale(1, 1)`;
+        clearTimeout(scrollHideTimer);
+        scrollHideTimer = setTimeout(() => {
+          if (!track.matches(':hover')) track.classList.remove('is-visible');
+        }, 1100);
+      };
+
+      track.addEventListener('pointerup', stopScrollDrag);
+      track.addEventListener('pointercancel', stopScrollDrag);
+    }
+
+    // Boot
+    loadState();
+    render();
+    initLiquidDrag('desktopNav', 'desktopLiquid', '.nav-pill', 'data-nav');
+    initLiquidDrag('mobileNav', 'mobileLiquid', '.mnav-btn', 'data-mnav');
+    initCustomScrollbar();
+
+    // Sync liquid selector accurately after fonts/layout settle
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => {
+        updateLiquidIndicators(true);
+        updateCustomScrollbar(false);
+      });
+    }
+    window.addEventListener('load', () => {
+      updateLiquidIndicators(true);
+      updateCustomScrollbar(false);
+    });
+    setTimeout(() => {
+      updateLiquidIndicators(true);
+      updateCustomScrollbar(false);
+    }, 250);
+    window.addEventListener('resize', () => updateLiquidIndicators(true));
+  </script>
+</body>
+</html>
