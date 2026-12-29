@@ -3,6 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#C8553D" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#1B1410" media="(prefers-color-scheme: dark)" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="KHTN 9" />
+  <meta name="description" content="Ứng dụng ôn tập trắc nghiệm KHTN 9 (Lý, Hóa, Sinh) giao diện Material 3 Expressive ấm áp, hỗ trợ lưu tiến trình." />
   <title>Ôn Tập KHTN 9 • Material 3 Expressive</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -469,8 +476,7 @@
       position: relative;
     }
     #mobileNav {
-      position: fixed;
-      bottom: max(16px, env(safe-area-inset-bottom));
+      position: relative;
     }
     .liquid-indicator {
       position: absolute;
@@ -539,8 +545,8 @@
 <body class="hide-nav-labels min-h-screen antialiased pb-28 md:pb-12">
 
   <!-- Expressive Island Floating Top Bar -->
-  <header class="sticky top-3 sm:top-4 z-30 px-3 sm:px-6 pointer-events-none">
-    <div class="pointer-events-auto max-w-5xl mx-auto px-3 sm:px-4 h-16 sm:h-[72px] flex items-center justify-between gap-2 sm:gap-3 rounded-full border border-[color:var(--border)] backdrop-blur-xl shadow-lg transition-all duration-300"
+  <header class="fixed top-3 sm:top-4 left-0 right-0 z-40 px-3 sm:px-6 pointer-events-none flex justify-center">
+    <div class="pointer-events-auto w-full max-w-5xl mx-auto px-3 sm:px-4 h-16 sm:h-[72px] flex items-center justify-between gap-2 sm:gap-3 rounded-full border border-[color:var(--border)] backdrop-blur-xl shadow-lg transition-all duration-300"
          style="background: color-mix(in srgb, var(--surface-high) 88%, transparent); box-shadow: var(--shadow-pop);">
       <!-- Brand / Title -->
       <button onclick="navigate('home')" class="flex items-center gap-2.5 sm:gap-3 text-left group pl-1">
@@ -574,8 +580,14 @@
         </button>
       </nav>
 
-      <!-- Right Controls: Settings, Sound & Theme -->
+      <!-- Right Controls: Install, Settings, Sound & Theme -->
       <div class="flex items-center gap-1.5 sm:gap-2 pr-0.5">
+        <button id="installBtn" onclick="installPWA()" title="Cài đặt ứng dụng"
+                class="m3-btn hidden h-10 px-3 flex items-center justify-center gap-1.5 border border-[color:var(--border)] text-xs font-bold"
+                style="background: var(--primary-container); color: var(--primary);">
+          <span class="material-symbols-rounded text-[19px]">download</span>
+          <span class="hidden sm:inline">Cài app</span>
+        </button>
         <button id="labelToggle" onclick="toggleNavLabels()" title="Ẩn/hiện tên nút thanh điều hướng"
                 class="m3-btn w-10 h-10 flex items-center justify-center border border-[color:var(--border)]"
                 style="background: var(--surface); color: var(--ink);">
@@ -596,33 +608,35 @@
   </header>
 
   <!-- Main Content Area -->
-  <main id="app" class="max-w-6xl mx-auto px-4 sm:px-6 pt-5 sm:pt-8"></main>
+  <main id="app" class="max-w-6xl mx-auto px-4 sm:px-6 pt-24 sm:pt-28"></main>
 
-  <!-- Mobile Bottom Navigation Bar (Full-Rounded Floating Pill) -->
-  <nav id="mobileNav" class="liquid-nav mobile-bottom-nav md:hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-40 rounded-full border border-[color:var(--border)] backdrop-blur-xl px-2.5 py-2 flex items-center justify-center gap-1.5 max-w-[calc(100vw-24px)]"
-       style="background: color-mix(in srgb, var(--surface-high) 90%, transparent); box-shadow: var(--shadow-pop);">
-    <span id="mobileLiquid" class="liquid-indicator liquid-mobile" aria-hidden="true"></span>
-    <button data-mnav="home" onclick="navigate('home')" title="Trang chủ" class="mnav-btn flex flex-col items-center gap-0.5 px-3.5 py-1.5 rounded-full transition-all duration-300">
-      <span class="material-symbols-rounded text-[22px]">home</span>
-      <span class="nav-label text-[10.5px] font-semibold whitespace-nowrap">Trang chủ</span>
-    </button>
-    <button data-mnav="phys" onclick="navigate('phys')" title="Lý" class="mnav-btn flex flex-col items-center gap-0.5 px-3.5 py-1.5 rounded-full transition-all duration-300">
-      <span class="material-symbols-rounded text-[22px]">bolt</span>
-      <span class="nav-label text-[10.5px] font-semibold whitespace-nowrap">Lý</span>
-    </button>
-    <button data-mnav="chem" onclick="navigate('chem')" title="Hóa" class="mnav-btn flex flex-col items-center gap-0.5 px-3.5 py-1.5 rounded-full transition-all duration-300">
-      <span class="material-symbols-rounded text-[22px]">biotech</span>
-      <span class="nav-label text-[10.5px] font-semibold whitespace-nowrap">Hóa</span>
-    </button>
-    <button data-mnav="bio" onclick="navigate('bio')" title="Sinh" class="mnav-btn flex flex-col items-center gap-0.5 px-3.5 py-1.5 rounded-full transition-all duration-300">
-      <span class="material-symbols-rounded text-[22px]">eco</span>
-      <span class="nav-label text-[10.5px] font-semibold whitespace-nowrap">Sinh</span>
-    </button>
-    <button data-mnav="essay" onclick="navigate('essay')" title="Tự luận" class="mnav-btn flex flex-col items-center gap-0.5 px-3.5 py-1.5 rounded-full transition-all duration-300">
-      <span class="material-symbols-rounded text-[22px]">menu_book</span>
-      <span class="nav-label text-[10.5px] font-semibold whitespace-nowrap">Tự luận</span>
-    </button>
-  </nav>
+  <!-- Mobile Navigation Bar (Full-Rounded Floating Pill at Bottom) -->
+  <div class="fixed bottom-0 left-0 right-0 z-40 md:hidden flex justify-center px-3 safe-bottom pointer-events-none">
+    <nav id="mobileNav" class="pointer-events-auto liquid-nav mobile-bottom-nav rounded-full border border-[color:var(--border)] backdrop-blur-xl px-2.5 py-2 flex items-center justify-center gap-1.5 max-w-[calc(100vw-24px)]"
+         style="background: color-mix(in srgb, var(--surface-high) 90%, transparent); box-shadow: var(--shadow-pop);">
+      <span id="mobileLiquid" class="liquid-indicator liquid-mobile" aria-hidden="true"></span>
+      <button data-mnav="home" onclick="navigate('home')" title="Trang chủ" class="mnav-btn flex flex-col items-center gap-0.5 px-3.5 py-1.5 rounded-full transition-all duration-300">
+        <span class="material-symbols-rounded text-[22px]">home</span>
+        <span class="nav-label text-[10.5px] font-semibold whitespace-nowrap">Trang chủ</span>
+      </button>
+      <button data-mnav="phys" onclick="navigate('phys')" title="Lý" class="mnav-btn flex flex-col items-center gap-0.5 px-3.5 py-1.5 rounded-full transition-all duration-300">
+        <span class="material-symbols-rounded text-[22px]">bolt</span>
+        <span class="nav-label text-[10.5px] font-semibold whitespace-nowrap">Lý</span>
+      </button>
+      <button data-mnav="chem" onclick="navigate('chem')" title="Hóa" class="mnav-btn flex flex-col items-center gap-0.5 px-3.5 py-1.5 rounded-full transition-all duration-300">
+        <span class="material-symbols-rounded text-[22px]">biotech</span>
+        <span class="nav-label text-[10.5px] font-semibold whitespace-nowrap">Hóa</span>
+      </button>
+      <button data-mnav="bio" onclick="navigate('bio')" title="Sinh" class="mnav-btn flex flex-col items-center gap-0.5 px-3.5 py-1.5 rounded-full transition-all duration-300">
+        <span class="material-symbols-rounded text-[22px]">eco</span>
+        <span class="nav-label text-[10.5px] font-semibold whitespace-nowrap">Sinh</span>
+      </button>
+      <button data-mnav="essay" onclick="navigate('essay')" title="Tự luận" class="mnav-btn flex flex-col items-center gap-0.5 px-3.5 py-1.5 rounded-full transition-all duration-300">
+        <span class="material-symbols-rounded text-[22px]">menu_book</span>
+        <span class="nav-label text-[10.5px] font-semibold whitespace-nowrap">Tự luận</span>
+      </button>
+    </nav>
+  </div>
 
   <!-- Custom Confirm Modal (No browser alert/confirm) -->
   <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/45 backdrop-blur-sm">
@@ -1338,11 +1352,8 @@
         pill.dataset.x = String(phys.x);
 
         // Phản hồi mềm mại, đồng bộ của khung thanh điều hướng (lò xo riêng, không giật)
-        const isMobileNav = navId === 'mobileNav';
         nav.style.transformOrigin = 'center center';
-        nav.style.transform = isMobileNav
-          ? `translate3d(calc(-50% + ${phys.nx.toFixed(2)}px), 0, 0) scale(${phys.nsx.toFixed(4)}, ${phys.nsy.toFixed(4)})`
-          : `translate3d(${phys.nx.toFixed(2)}px, 0, 0) scale(${phys.nsx.toFixed(4)}, ${phys.nsy.toFixed(4)})`;
+        nav.style.transform = `translate3d(${phys.nx.toFixed(2)}px, 0, 0) scale(${phys.nsx.toFixed(4)}, ${phys.nsy.toFixed(4)})`;
       };
 
       const step = (now) => {
@@ -1425,7 +1436,7 @@
           phys.vnsx = phys.vnsy = 0;
           phys.edgeBias = 0;
           applyVisual();
-          nav.style.transform = navId === 'mobileNav' ? 'translate3d(-50%, 0, 0)' : '';
+          nav.style.transform = '';
           phys.rafId = null;
           return;
         }
@@ -2430,6 +2441,131 @@
     initLiquidDrag('desktopNav', 'desktopLiquid', '.nav-pill', 'data-nav');
     initLiquidDrag('mobileNav', 'mobileLiquid', '.mnav-btn', 'data-mnav');
     initCustomScrollbar();
+    initPWA();
+
+    /* =====================================================================
+       PWA SETUP (MANIFEST + SERVICE WORKER + INSTALL PROMPT)
+    ===================================================================== */
+    let deferredInstallPrompt = null;
+
+    function initPWA() {
+      // Tạo biểu tượng SVG tông màu ấm Material 3 Expressive (không cần file ảnh ngoài)
+      const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+        <rect width="512" height="512" rx="128" fill="#C8553D"/>
+        <circle cx="256" cy="256" r="184" fill="#FFE0D6"/>
+        <path d="M214 148h84v28h-14v68l66 106c10 16-2 36-20 36H182c-18 0-30-20-20-36l66-106v-68h-14v-28zm42 118l-48 78h96l-48-78z" fill="#C8553D"/>
+      </svg>`;
+      const iconUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svgIcon)}`;
+
+      // Gắn icon & apple-touch-icon vào <head>
+      try {
+        const iconLink = document.createElement('link');
+        iconLink.rel = 'icon';
+        iconLink.type = 'image/svg+xml';
+        iconLink.href = iconUrl;
+        document.head.appendChild(iconLink);
+
+        const appleLink = document.createElement('link');
+        appleLink.rel = 'apple-touch-icon';
+        appleLink.href = iconUrl;
+        document.head.appendChild(appleLink);
+
+        // Khởi tạo Web App Manifest động (giữ nguyên 1 file duy nhất)
+        const manifest = {
+          name: 'Ôn Tập KHTN 9 • Material 3 Expressive',
+          short_name: 'KHTN 9',
+          description: 'Ôn tập trắc nghiệm Vật Lý, Hóa Học, Sinh Học lớp 9 với giao diện ấm áp.',
+          start_url: location.href,
+          display: 'standalone',
+          orientation: 'portrait-primary',
+          background_color: '#FFF8F2',
+          theme_color: '#C8553D',
+          icons: [
+            { src: iconUrl, sizes: '192x192 512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+          ]
+        };
+        const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+        const manifestLink = document.createElement('link');
+        manifestLink.rel = 'manifest';
+        manifestLink.href = URL.createObjectURL(manifestBlob);
+        document.head.appendChild(manifestLink);
+      } catch (e) {
+        console.warn('Manifest init skipped:', e);
+      }
+
+      // Đăng ký Service Worker động (hoạt động khi chạy trên HTTPS hoặc localhost)
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+        try {
+          const swCode = `
+            const CACHE = 'khtn9-m3e-v1';
+            self.addEventListener('install', (e) => {
+              self.skipWaiting();
+            });
+            self.addEventListener('activate', (e) => {
+              e.waitUntil(self.clients.claim());
+            });
+            self.addEventListener('fetch', (e) => {
+              if (e.request.method !== 'GET') return;
+              e.respondWith(
+                fetch(e.request)
+                  .then((res) => {
+                    const copy = res.clone();
+                    caches.open(CACHE).then((c) => c.put(e.request, copy)).catch(() => {});
+                    return res;
+                  })
+                  .catch(() => caches.match(e.request))
+              );
+            });
+          `;
+          const swBlob = new Blob([swCode], { type: 'application/javascript' });
+          navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+        } catch (e) {
+          console.warn('Service worker skipped:', e);
+        }
+      }
+
+      // Lắng nghe sự kiện cài đặt PWA từ Chrome / Edge / Android
+      const installBtn = document.getElementById('installBtn');
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        if (installBtn && !isStandalone) {
+          installBtn.classList.remove('hidden');
+        }
+      });
+
+      window.addEventListener('appinstalled', () => {
+        deferredInstallPrompt = null;
+        if (installBtn) installBtn.classList.add('hidden');
+        showToast('Đã cài đặt Ôn Tập KHTN 9!', 'check_circle');
+      });
+
+      // Hiện nút hướng dẫn cài nhanh trên iOS Safari nếu chưa chạy ở chế độ standalone
+      const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+      if (isIOS && !isStandalone && installBtn) {
+        installBtn.classList.remove('hidden');
+      }
+    }
+
+    async function installPWA() {
+      if (deferredInstallPrompt) {
+        try {
+          deferredInstallPrompt.prompt();
+          const { outcome } = await deferredInstallPrompt.userChoice;
+          if (outcome === 'accepted') {
+            deferredInstallPrompt = null;
+            const installBtn = document.getElementById('installBtn');
+            if (installBtn) installBtn.classList.add('hidden');
+          }
+        } catch (e) {
+          console.warn('Install prompt error:', e);
+        }
+      } else {
+        showToast('Trên iPhone/iPad: bấm Chia sẻ → Thêm vào MH chính', 'ios_share');
+      }
+    }
 
     // Sync liquid selector accurately after fonts/layout settle
     if (document.fonts && document.fonts.ready) {
